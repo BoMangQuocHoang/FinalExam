@@ -1,0 +1,75 @@
+extends layout
+
+block content
+  - const activeCat = filters.category || 'ALL'
+  .page-hero.hero-teal
+    div
+      span.page-hero-eyebrow Thư viện tri thức
+      h1 Tài liệu hội nhập
+      p Kho sổ tay, chính sách bảo mật và phúc lợi chuẩn hóa dành cho mọi nhân viên mới.
+    .hero-stats
+      .hero-stat-pill
+        strong.tabular= documents.length
+        span Tài liệu công bố
+
+  .filter-pills
+    a.filter-pill(href="/documents" class=(activeCat === 'ALL' ? 'active' : '')) Tất cả
+    each cat in categories
+      a.filter-pill(href=`/documents?category=${cat}` class=(activeCat === cat ? 'active' : ''))= cat
+
+  .grid-2(style="grid-template-columns:minmax(280px,1fr) minmax(0,2fr);align-items:start")
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h3.card-title + Thêm tài liệu mới
+          p.card-sub Tải tệp hoặc đính kèm liên kết nội bộ
+      .card-body-pad
+        form(onsubmit="handleDocumentCreate(event)")
+          .field
+            label.label Tiêu đề tài liệu *
+            input.input(type="text" name="title" required placeholder="VD: Sổ tay văn hóa doanh nghiệp")
+          .field
+            label.label Danh mục *
+            select.select(name="category" required)
+              each cat in categories
+                option(value=cat)= cat
+          .field
+            label.label Áp dụng cho phòng ban
+            select.select(name="department")
+              option(value="Toàn công ty") Toàn công ty
+              each d in departments
+                option(value=d.name)= d.name
+          .field
+            label.label Tóm tắt nội dung *
+            textarea.textarea(name="summary" rows="3" required placeholder="Mô tả ngắn nội dung tài liệu...")
+          .field
+            label.label Tệp đính kèm (.JPG, .PNG, .PDF tối đa 5MB)
+            .dropzone(onclick="this.querySelector('input[type=file]').click()")
+              input(type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" style="display:none" onchange="uploadFileToInput(this, 'docFileUrl', 'docUploadStatus')")
+              div(style="font-size:0.86rem;font-weight:600") ☁ Chọn tệp tải lên
+              div#docUploadStatus(style="font-size:0.75rem;color:var(--muted)") Hỗ trợ JPG, PNG, PDF tối đa 5MB
+            input#docFileUrl.input(type="text" name="fileUrl" placeholder="/uploads/... hoặc https://..." style="margin-top:8px")
+          button.btn.btn-primary(type="submit" style="width:100%") + Lưu tài liệu
+
+    div
+      .card(style="padding:14px 16px;margin-bottom:14px")
+        form.toolbar(method="GET" action="/documents" style="margin-bottom:0")
+          input.input(type="text" name="q" value=(filters.q || '') placeholder="Tìm nhanh theo tiêu đề, tóm tắt, phòng ban..." style="flex:1")
+          button.btn.btn-primary.btn-sm(type="submit") Tìm
+      if documents.length === 0
+        .card.empty-state Chưa có tài liệu nào.
+      else
+        .grid-cards(style="grid-template-columns:1fr")
+          each doc in documents
+            .doc-card
+              .row-flex(style="align-items:flex-start;flex:1;min-width:0")
+                .doc-ico= doc.category.slice(0, 3)
+                div(style="min-width:0;flex:1")
+                  .row-flex(style="gap:6px;margin-bottom:4px;flex-wrap:wrap")
+                    span.badge.badge-PUBLISHED= doc.category
+                    span(style="font-size:0.76rem;color:var(--muted)")= doc.department
+                  strong(style="font-size:0.98rem;display:block")= doc.title
+                  p(style="margin:5px 0 8px;font-size:0.84rem;color:var(--text-secondary)")= doc.summary
+                  if doc.fileUrl
+                    a.link-action(href=doc.fileUrl target="_blank" rel="noopener") 📎 Mở / tải tài liệu →
+              button.btn.btn-danger.btn-sm(type="button" onclick=`deleteDocument('${doc._id}')`) Xóa

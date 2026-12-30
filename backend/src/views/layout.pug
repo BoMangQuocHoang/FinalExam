@@ -1,0 +1,264 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="theme-color" content="#18181b")
+    meta(name="apple-mobile-web-app-capable" content="yes")
+    meta(name="apple-mobile-web-app-status-bar-style" content="black-translucent")
+    title= title || 'OnboardFlow'
+    link(rel="manifest" href="/manifest.webmanifest")
+    link(rel="icon" type="image/png" href="/images/icon-192.png")
+    link(rel="apple-touch-icon" href="/images/icon-192.png")
+    link(rel="stylesheet" href="/css/styles.css")
+  body
+    -
+      const NAV_TITLES = {
+        dashboard: 'Tổng quan',
+        employees: 'Nhân viên',
+        tasks: 'Nhiệm vụ hội nhập',
+        mentors: 'Người hướng dẫn',
+        submissions: 'Nghiệm thu minh chứng',
+        questions: 'Hỏi đáp',
+        documents: 'Tài liệu',
+        departments: 'Đơn vị & Phòng ban',
+        reports: 'Báo cáo',
+        'my-onboarding': 'Hội nhập của tôi',
+      };
+      function getInitials(name) {
+        const parts = String(name || 'NV').trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+    mixin avatarEl(src, name, sizeClass)
+      span(class=`avatar-wrap ${sizeClass || ''}`)
+        if src
+          img.avatar-img(src=src alt=(name || '') loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'")
+          span.avatar-fallback(style="display:none" aria-hidden="true")= getInitials(name)
+        else
+          span.avatar-fallback(aria-hidden="true")= getInitials(name)
+
+    mixin androidIcon(size)
+      svg(width=(size || 18) height=(size || 18) viewBox="0 0 24 24" fill="none" aria-hidden="true")
+        path(d="M7.5 8.5C7.5 6.01 9.51 4 12 4C14.49 4 16.5 6.01 16.5 8.5V9H7.5V8.5Z" fill="currentColor")
+        path(d="M9.1 5.2L7.7 3.1M14.9 5.2L16.3 3.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round")
+        circle(cx="10.2" cy="7.1" r="0.8" fill="#ffffff")
+        circle(cx="13.8" cy="7.1" r="0.8" fill="#ffffff")
+        rect(x="7.5" y="10.2" width="9" height="7.3" rx="2.2" fill="currentColor")
+        rect(x="4.5" y="10.2" width="2" height="5.5" rx="1" fill="currentColor")
+        rect(x="17.5" y="10.2" width="2" height="5.5" rx="1" fill="currentColor")
+        rect(x="9.3" y="17.8" width="2" height="3.2" rx="1" fill="currentColor")
+        rect(x="12.7" y="17.8" width="2" height="3.2" rx="1" fill="currentColor")
+
+    if currentUser
+      #appShell.ws-shell
+        aside#sidebar.ws-sidebar(aria-label="Điều hướng chính")
+          .ws-brand-row
+            a.ws-brand(href=(currentUser.role === 'ADMIN' ? '/dashboard' : '/my-onboarding'))
+              img(src="/images/icon-192.png" alt="OnboardFlow")
+              span.ws-brand-text
+                strong OnboardFlow
+                small Workspace
+            button.ws-collapse-btn(type="button" onclick="toggleSidebarCollapse()" title="Thu gọn / mở rộng menu" aria-label="Thu gọn thanh bên") ⇄
+
+          nav.ws-nav
+            if currentUser.role === 'ADMIN'
+              .ws-nav-group Quản trị hội nhập (Web)
+              a.ws-link(href="/dashboard" class=(activeNav === 'dashboard' ? 'active' : '') title="Tổng quan")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  rect(x="3" y="3" width="7" height="7" rx="1.5")
+                  rect(x="14" y="3" width="7" height="7" rx="1.5")
+                  rect(x="3" y="14" width="7" height="7" rx="1.5")
+                  rect(x="14" y="14" width="7" height="7" rx="1.5")
+                span.ws-link-label Tổng quan
+              a.ws-link(href="/employees" class=(activeNav === 'employees' ? 'active' : '') title="Quản lý nhân viên mới")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2")
+                  circle(cx="9" cy="7" r="4")
+                  path(d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75")
+                span.ws-link-label Nhân viên mới
+              a.ws-link(href="/tasks" class=(activeNav === 'tasks' ? 'active' : '') title="Nhiệm vụ hội nhập")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M9 11l3 3L22 4")
+                  path(d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11")
+                span.ws-link-label Nhiệm vụ hội nhập
+              a.ws-link(href="/mentors" class=(activeNav === 'mentors' ? 'active' : '') title="Người hướng dẫn")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M22 10v6M2 10l10-5 10 5-10 5z")
+                  path(d="M6 12v5c3 3 9 3 12 0v-5")
+                span.ws-link-label Người hướng dẫn
+              a.ws-link(href="/submissions" class=(activeNav === 'submissions' ? 'active' : '') title="Nghiệm thu")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z")
+                  polyline(points="14 2 14 8 20 8")
+                  line(x1="9" y1="15" x2="15" y2="15")
+                span.ws-link-label Nghiệm thu
+
+              .ws-nav-group Hỗ trợ & Tổ chức
+              a.ws-link(href="/questions" class=(activeNav === 'questions' ? 'active' : '') title="Giải đáp câu hỏi")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z")
+                span.ws-link-label Giải đáp câu hỏi
+              a.ws-link(href="/documents" class=(activeNav === 'documents' ? 'active' : '') title="Tài liệu hội nhập")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20")
+                  path(d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z")
+                span.ws-link-label Tài liệu
+              a.ws-link(href="/departments" class=(activeNav === 'departments' ? 'active' : '') title="Phòng ban")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  rect(x="4" y="2" width="16" height="20" rx="2")
+                  path(d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01")
+                span.ws-link-label Phòng ban
+              a.ws-link(href="/reports" class=(activeNav === 'reports' ? 'active' : '') title="Báo cáo")
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  line(x1="18" y1="20" x2="18" y2="10")
+                  line(x1="12" y1="20" x2="12" y2="4")
+                  line(x1="6" y1="20" x2="6" y2="14")
+                span.ws-link-label Báo cáo
+            else
+              .ws-nav-group Đối chiếu dữ liệu Android
+              a.ws-link(href="/my-onboarding" class=(activeNav === 'my-onboarding' ? 'active' : ''))
+                svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  path(d="M9 11l3 3L22 4")
+                  path(d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11")
+                span.ws-link-label Hồ sơ đối chiếu
+
+          .ws-sidebar-footer
+            button.btn-pwa-side(type="button" data-pwa-install onclick="triggerPwaInstall()" title="Tải ứng dụng Android / PWA")
+              +androidIcon(20)
+              span.ws-link-label Tải Android / PWA
+            .ws-account
+              +avatarEl(currentUser.avatarUrl, currentUser.name, 'avatar-sm')
+              .ws-account-meta
+                strong= currentUser.name
+                small= currentUser.role === 'ADMIN' ? 'Quản trị nhân sự' : 'Nhân viên mới'
+            button.btn.btn-secondary.btn-sm(type="button" onclick="logout()" style="width:100%" title="Đăng xuất")
+              svg.ws-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:inherit")
+                path(d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4")
+                polyline(points="16 17 21 12 16 7")
+                line(x1="21" y1="12" x2="9" y2="12")
+              span.ws-link-label Đăng xuất
+
+        #mobileOverlay.ws-overlay(onclick="toggleSidebar()")
+
+        .ws-main
+          header.ws-header
+            .row-flex(style="gap:10px")
+              button.ws-mobile-btn(type="button" onclick="toggleSidebar()" aria-label="Mở menu") ☰
+              nav.breadcrumb(aria-label="Breadcrumb")
+                span.bc-root OnboardFlow
+                span.bc-sep /
+                strong.bc-current= NAV_TITLES[activeNav] || 'Không gian làm việc'
+            .ws-header-right
+              form.ws-search(method="GET" action=(currentUser.role === 'ADMIN' ? '/employees' : '/my-onboarding') role="search")
+                svg.ws-search-ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                  circle(cx="11" cy="11" r="8")
+                  line(x1="21" y1="21" x2="16.65" y2="16.65")
+                input(type="search" name="q" placeholder="Tìm nhân viên, nhiệm vụ..." aria-label="Tìm kiếm nhanh")
+              button.btn-pwa-pill(type="button" onclick="triggerPwaInstall()")
+                +androidIcon(18)
+                span Android PWA
+              if currentUser.role === 'ADMIN'
+                a.icon-btn(href="/submissions?status=SUBMITTED" title="Hồ sơ chờ nghiệm thu" aria-label="Hồ sơ chờ nghiệm thu")
+                  svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8")
+                    path(d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9")
+                    path(d="M13.73 21a2 2 0 0 1-3.46 0")
+                  if notifCount > 0
+                    span.notif-badge= notifCount
+              .ws-user-chip
+                +avatarEl(currentUser.avatarUrl, currentUser.name, 'avatar-sm')
+                span.ws-user-name= currentUser.name
+
+          main.ws-content.fade-in
+            #pwaBanner.pwa-banner
+              .row-flex
+                +androidIcon(22)
+                span Cài đặt OnboardFlow về thiết bị Android / Desktop như ứng dụng gốc.
+              button.btn.btn-primary.btn-sm(type="button" onclick="triggerPwaInstall()") Cài đặt
+            block content
+    else
+      block content
+    #celebrationModal.modal-backdrop(onclick="if(event.target===this) closeCelebrationModal()")
+      .modal-card
+        .modal-check ✓
+        h2(style="margin:12px 0 6px") Hoàn thành nhiệm vụ
+        p#celebrationText(style="color:var(--muted);margin:0 0 20px;font-size:0.92rem") Minh chứng của bạn đã được ghi nhận và chuyển tới HR/Mentor nghiệm thu.
+        button.btn.btn-primary(type="button" style="width:100%" onclick="closeCelebrationModal(true)") Đóng
+
+    #pwaModal.modal-backdrop(onclick="if(event.target===this) closePwaModal()")
+      .pwa-modal-card(role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle")
+        .pwa-modal-head
+          .row-flex
+            img(src="/images/icon-192.png" alt="OnboardFlow" style="width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,0.2)")
+            div
+              h2#pwaModalTitle(style="margin:0;font-size:1.15rem;color:#fff") Cài đặt OnboardFlow về thiết bị
+              div(style="font-size:0.78rem;color:#99f6e4") Ứng dụng PWA · Toàn màn hình · Hoạt động ngoại tuyến
+          button.pwa-close(type="button" onclick="closePwaModal()" aria-label="Đóng hướng dẫn") ✕
+        .pwa-modal-body
+          #pwaAutoInstallBox.pwa-auto-box(style="display:none")
+            span Trình duyệt hỗ trợ cài đặt trực tiếp chỉ với 1 chạm:
+            button.btn.btn-accent.btn-sm(type="button" onclick="runNativePwaInstall()") ⬇ Cài đặt ngay
+          .pwa-tabs(role="tablist")
+            button.pwa-tab.active(type="button" data-plat="android" onclick="switchPwaTab('android')") Android (Chrome)
+            button.pwa-tab(type="button" data-plat="ios" onclick="switchPwaTab('ios')") iPhone (Safari)
+            button.pwa-tab(type="button" data-plat="desktop" onclick="switchPwaTab('desktop')") Máy tính
+          #pwaSteps_android.pwa-steps
+            .pwa-step
+              span.step-num 1
+              div
+                strong Mở menu trình duyệt Chrome
+                p Chạm vào biểu tượng <strong>ba chấm dọc (⋮)</strong> ở góc trên bên phải màn hình điện thoại Android.
+            .pwa-step
+              span.step-num 2
+              div
+                strong Chọn "Cài đặt ứng dụng" / "Thêm vào Màn hình chính"
+                p Trong danh sách hiện ra, chạm mục <strong>Cài đặt ứng dụng (Install app)</strong> hoặc <strong>Add to Home screen</strong>.
+            .pwa-step
+              span.step-num 3
+              div
+                strong Xác nhận cài đặt
+                p Bấm <strong>Cài đặt (Install)</strong>. Biểu tượng <strong>OnboardFlow</strong> sẽ xuất hiện ngay trên màn hình chính như app Android gốc.
+          #pwaSteps_ios.pwa-steps(style="display:none")
+            .pwa-step
+              span.step-num 1
+              div
+                strong Mở trang bằng trình duyệt Safari
+                p Chạm vào biểu tượng <strong>Chia sẻ (↑)</strong> ở thanh công cụ phía dưới màn hình iPhone/iPad.
+            .pwa-step
+              span.step-num 2
+              div
+                strong Chọn "Thêm vào MH chính"
+                p Cuộn xuống và chọn mục <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong>.
+            .pwa-step
+              span.step-num 3
+              div
+                strong Xác nhận "Thêm"
+                p Chạm <strong>Thêm (Add)</strong> ở góc trên phải để lưu ứng dụng OnboardFlow về máy.
+          #pwaSteps_desktop.pwa-steps(style="display:none")
+            .pwa-step
+              span.step-num 1
+              div
+                strong Quan sát thanh địa chỉ trình duyệt
+                p Trên Chrome hoặc Edge, bấm vào biểu tượng <strong>màn hình có mũi tên tải xuống</strong> ở góc phải thanh URL.
+            .pwa-step
+              span.step-num 2
+              div
+                strong Hoặc mở Menu trình duyệt (⋮ / ⋯)
+                p Chọn <strong>Truyền, lưu và chia sẻ → Cài đặt OnboardFlow</strong> (Install page as app).
+            .pwa-step
+              span.step-num 3
+              div
+                strong Mở cửa sổ ứng dụng độc lập
+                p Bấm <strong>Cài đặt</strong> để ghim OnboardFlow lên Desktop hoặc thanh Taskbar.
+          .pwa-url-box
+            span(style="font-size:0.78rem;color:var(--muted);font-weight:600") Đường dẫn truy cập nhanh trên điện thoại:
+            .row-flex(style="margin-top:6px")
+              input#pwaCurrentUrl.input(type="text" readonly style="font-size:0.82rem;padding:8px 10px")
+              button.btn.btn-secondary.btn-sm(type="button" onclick="copyPwaUrl()") Sao chép
+        .pwa-modal-foot
+          span(style="font-size:0.76rem;color:var(--muted)") Ngoài PWA, dự án còn có app React Native Expo trong thư mục <code>mobile/</code>.
+          button.btn.btn-primary.btn-sm(type="button" onclick="closePwaModal()") Đã hiểu
+
+    #toast.toast(role="status" aria-live="polite")
+    script(src="/js/app.js")

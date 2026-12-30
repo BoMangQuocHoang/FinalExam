@@ -1,0 +1,98 @@
+extends layout
+
+block content
+  - const doneEmp = employees.filter((e) => e.onboardingStatus === 'COMPLETED').length
+  .page-hero.hero-indigo
+    div
+      span.page-hero-eyebrow Danh bạ nhân sự mới
+      h1 Quản lý nhân viên hội nhập
+      p Thêm mới nhân viên, phân bổ phòng ban và theo dõi tiến độ hoàn thành từng cá nhân.
+    .hero-stats
+      .hero-stat-pill
+        strong.tabular= employees.length
+        span Nhân viên
+      .hero-stat-pill
+        strong.tabular= doneEmp
+        span Đã hoàn thành
+      a.btn.btn-glass-dark(href="/api/reports/export.csv") ⬇ Xuất CSV
+
+  .grid-2(style="grid-template-columns:minmax(280px,1fr) minmax(0,2.1fr);align-items:start")
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h3.card-title + Thêm nhân viên mới
+          p.card-sub Khởi tạo tài khoản hội nhập nhanh
+      .card-body-pad
+        form(onsubmit="handleEmployeeCreate(event)")
+          .field
+            label.label Họ và tên *
+            input.input(type="text" name="name" required placeholder="VD: Nguyễn Thị Mai")
+          .field
+            label.label Email nội bộ *
+            input.input(type="email" name="email" required placeholder="mai.nguyen@onboardflow.local")
+          .field
+            label.label Phòng ban *
+            select.select(name="department" required)
+              each d in departments
+                option(value=d.name)= d.name
+          .field
+            label.label Chức danh
+            input.input(type="text" name="jobTitle" placeholder="VD: Chuyên viên Sản phẩm")
+          .field
+            label.label Mật khẩu khởi tạo (mặc định: Employee@123)
+            input.input(type="password" name="password" placeholder="Tối thiểu 6 ký tự")
+          .field
+            label.label Ảnh đại diện
+            select.select(name="avatarUrl")
+              option(value="/images/mentor-1.jpg") Ảnh đại diện nữ
+              option(value="/images/mentor-2.jpg") Ảnh đại diện nam
+          button.btn.btn-primary(type="submit" style="width:100%") + Thêm nhân viên
+
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h3.card-title= `Danh sách nhân viên (${employees.length})`
+          p.card-sub Tìm kiếm và cập nhật trực tiếp
+      .card-body-pad(style="padding-bottom:8px")
+        form.toolbar(method="GET" action="/employees" style="margin-bottom:0")
+          input.input(type="text" name="q" value=(filters.q || '') placeholder="Tìm theo tên, email, phòng ban..." style="flex:1")
+          button.btn.btn-primary.btn-sm(type="submit") Tìm kiếm
+      if employees.length === 0
+        .empty-state Chưa có nhân viên nào phù hợp.
+      else
+        .table-wrap
+          table
+            thead
+              tr
+                th Họ tên
+                th Phòng ban
+                th Tiến độ
+                th Trạng thái
+                th Thao tác
+            tbody
+              each emp in employees
+                - const pct = emp.progressPct || 0
+                - const tier = pct >= 75 ? 'high' : pct >= 30 ? 'mid' : 'low'
+                tr
+                  td
+                    .row-flex
+                      +avatarEl(emp.avatarUrl, emp.name, 'avatar-md')
+                      div
+                        strong= emp.name
+                        div(style="font-size:0.78rem;color:var(--muted)")= `${emp.jobTitle} · ${emp.email}`
+                  td= emp.department
+                  td(style="min-width:140px")
+                    .row-between(style="font-size:0.78rem;margin-bottom:4px")
+                      span.tabular= `${emp.approvedCount}/${emp.totalTasks}`
+                      strong(class=`prog-text-${tier} tabular`)= `${pct}%`
+                    .progress-track
+                      div(class=`progress-fill prog-fill-${tier}` style=`width:${pct}%`)
+                  td
+                    if emp.onboardingStatus === 'COMPLETED'
+                      span.badge.badge-APPROVED Hoàn thành
+                    else
+                      span.badge.badge-PUBLISHED Đang hội nhập
+                  td
+                    .row-flex(style="gap:6px")
+                      button.btn.btn-secondary.btn-sm(type="button" onclick=`promptEditEmployee('${emp.id}', '${emp.name.replace(/'/g, "\\'")}', '${emp.department.replace(/'/g, "\\'")}', '${(emp.jobTitle || '').replace(/'/g, "\\'")}')`) Sửa
+                      button.btn.btn-danger.btn-sm(type="button" onclick=`deleteEmployee('${emp.id}')`) Xóa

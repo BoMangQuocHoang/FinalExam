@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  - const waitCount = submissions.filter((s) => s.status === 'SUBMITTED').length
+  - const okCount = submissions.filter((s) => s.status === 'APPROVED').length
+  - const activeStatus = filters.status || 'ALL'
+  .page-hero.hero-amber
+    div
+      span.page-hero-eyebrow Kiểm định & Phê duyệt
+      h1 Nghiệm thu minh chứng
+      p Rà soát minh chứng nhân viên đã nộp, duyệt đạt hoặc phản hồi yêu cầu bổ sung (ẩn bản nháp riêng tư).
+    .hero-stats
+      .hero-stat-pill
+        strong.tabular= waitCount
+        span Chờ duyệt
+      .hero-stat-pill
+        strong.tabular= okCount
+        span Đã đạt
+
+  .filter-pills
+    a.filter-pill(href="/submissions" class=(activeStatus === 'ALL' ? 'active' : '')) Tất cả đã gửi
+    a.filter-pill(href="/submissions?status=SUBMITTED" class=(activeStatus === 'SUBMITTED' ? 'active' : '')) Chờ nghiệm thu
+    a.filter-pill(href="/submissions?status=APPROVED" class=(activeStatus === 'APPROVED' ? 'active' : '')) Đã đạt
+    a.filter-pill(href="/submissions?status=REJECTED" class=(activeStatus === 'REJECTED' ? 'active' : '')) Từ chối / Làm lại
+
+  .card(style="padding:0;overflow:hidden")
+    .list-banner-head
+      div
+        h2.card-title= `Danh sách hồ sơ minh chứng (${submissions.length})`
+        p.card-sub Chọn Chi tiết để kiểm tra tệp đính kèm và ra quyết định
+    if submissions.length === 0
+      .empty-state Không có minh chứng nào trong bộ lọc hiện tại.
+    else
+      .table-wrap
+        table
+          thead
+            tr
+              th Nhân viên
+              th Nhiệm vụ
+              th Minh chứng
+              th Trạng thái
+              th Thao tác
+          tbody
+            each sub in submissions
+              tr
+                td
+                  .row-flex
+                    +avatarEl(sub.employeeId && sub.employeeId.avatarUrl, sub.employeeId ? sub.employeeId.name : 'NV', 'avatar-md')
+                    div
+                      strong= sub.employeeId ? sub.employeeId.name : '—'
+                      div(style="font-size:0.78rem;color:var(--muted)")= sub.employeeId ? sub.employeeId.department : ''
+                td(style="font-weight:600")= sub.taskId ? sub.taskId.title : '—'
+                td(style="max-width:300px;color:var(--text-secondary)")= sub.evidenceNote
+                td
+                  span(class=`badge badge-${sub.status}`)= sub.status
+                td
+                  a.btn.btn-primary.btn-sm(href=`/submissions/${sub._id}`) Xem & Nghiệm thu

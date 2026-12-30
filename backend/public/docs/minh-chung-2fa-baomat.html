@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chứng nhận Hoàn thành Đào tạo Bảo mật & 2FA — OnboardFlow</title>
+  <style>
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:32px 16px;line-height:1.6}
+    .cert{max-width:760px;margin:0 auto;background:#fff;border:2px solid #0f766e;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px -12px rgba(15,23,42,.14)}
+    .head{background:linear-gradient(135deg,#0f172a,#115e59);color:#fff;padding:28px 32px;text-align:center}
+    .seal{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(45,212,191,.2);color:#5eead4;font-size:12px;font-weight:700;margin-bottom:10px}
+    h1{margin:0;font-size:1.55rem}
+    .body{padding:28px 32px;text-align:center}
+    .name{font-size:1.75rem;font-weight:800;color:#0f766e;margin:10px 0 4px}
+    .score{display:inline-flex;gap:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 22px;margin:18px 0;font-size:.9rem}
+    .score strong{display:block;font-size:1.1rem;color:#0f172a}
+    .btn{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;margin-top:8px}
+    @media print{body{background:#fff;padding:0}.cert{box-shadow:none}.btn{display:none}}
+  </style>
+</head>
+<body>
+  <article class="cert">
+    <header class="head">
+      <span class="seal">CHỨNG NHẬN NỘI BỘ · AN TOÀN THÔNG TIN</span>
+      <h1>Hoàn thành Đào tạo Bảo mật & Xác thực 2FA</h1>
+    </header>
+    <div class="body">
+      <p style="margin:0;color:#64748b">Xác nhận nhân viên dưới đây đã hoàn tất khóa đào tạo bảo mật đầu vào và kích hoạt xác thực 2 yếu tố:</p>
+      <div class="name">Trần Minh Quân</div>
+      <div style="color:#475569;font-size:.92rem">Kỹ sư Backend · Phòng Kỹ thuật Phần mềm</div>
+      <div class="score">
+        <div><small style="color:#64748b">Điểm bài kiểm tra</small><strong>100 / 100</strong></div>
+        <div><small style="color:#64748b">Trạng thái 2FA</small><strong style="color:#059669">Đã kích hoạt</strong></div>
+        <div><small style="color:#64748b">Mã chứng nhận</small><strong>SEC-2026-0418</strong></div>
+      </div>
+      <p style="font-size:.84rem;color:#64748b;margin:8px 0 14px">Người phụ trách kiểm duyệt: Bùi Thu Thảo (Chuyên gia Bảo mật)</p>
+      <button class="btn" onclick="window.print()">🖨 In / Lưu PDF</button>
+    </div>
+  </article>
+</body>
+</html>

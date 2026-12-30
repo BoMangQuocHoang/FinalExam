@@ -1,0 +1,51 @@
+extends layout
+
+block content
+  .page-header
+    div
+      h1.page-title Chi tiết minh chứng hội nhập
+      p.page-subtitle Kiểm tra nội dung xác nhận trước khi nghiệm thu
+    a.btn.btn-secondary(href="/submissions") ← Quay lại danh sách
+
+  .grid-2
+    .card
+      .row-between(style="margin-bottom:14px")
+        span(class=`badge badge-${submission.status}`)= submission.status
+        span(style="font-size:0.82rem;color:var(--muted)")= new Date(submission.updatedAt).toLocaleString('vi-VN')
+      h2(style="margin:0 0 8px;font-size:1.25rem")= submission.taskId ? submission.taskId.title : 'Nhiệm vụ'
+      p(style="color:var(--muted);font-size:0.9rem")= submission.taskId ? submission.taskId.description : ''
+      hr(style="border:none;border-top:1px solid var(--border);margin:16px 0")
+      .row-flex(style="margin-bottom:14px")
+        img.avatar(src=(submission.employeeId && submission.employeeId.avatarUrl ? submission.employeeId.avatarUrl : '/images/mentor-2.jpg') alt="")
+        div
+          strong= submission.employeeId ? submission.employeeId.name : ''
+          div(style="font-size:0.82rem;color:var(--muted)")= submission.employeeId ? `${submission.employeeId.jobTitle} • ${submission.employeeId.email}` : ''
+      .field
+        .label Ghi chú minh chứng của nhân viên
+        .card(style="background:var(--surface-alt);box-shadow:none;padding:14px")= submission.evidenceNote || '(Chưa có ghi chú)'
+      if submission.evidenceUrl
+        .field
+          .label Liên kết / Ảnh minh chứng
+          a(href=submission.evidenceUrl target="_blank" rel="noopener" style="color:var(--primary);font-weight:600")= submission.evidenceUrl
+          if /\.(jpg|jpeg|png|webp)$/i.test(submission.evidenceUrl)
+            img(src=submission.evidenceUrl alt="Ảnh minh chứng" style="margin-top:10px;max-height:240px;border-radius:12px;border:1px solid var(--border);object-fit:cover")
+      .field
+        .label Xác nhận tự hoàn thành
+        span.badge.badge-APPROVED= submission.employeeConfirmed ? 'Đã xác nhận hoàn thành' : 'Chưa xác nhận'
+
+    .card
+      h3(style="margin-top:0") Quyết định nghiệm thu
+      if submission.status === 'SUBMITTED'
+        .field
+          label.label(for="reviewNote") Ghi chú nghiệm thu (bắt buộc nếu từ chối)
+          textarea#reviewNote.textarea(rows="4" placeholder="Nhận xét minh chứng hoặc lý do yêu cầu bổ sung...")
+        .row-flex(style="margin-top:16px")
+          button.btn.btn-primary(type="button" onclick=`reviewSubmission('${submission._id}', 'APPROVED')`) ✅ Nghiệm thu Đạt
+          button.btn.btn-danger(type="button" onclick=`reviewSubmission('${submission._id}', 'REJECTED')`) ✕ Từ chối / Làm lại
+      else
+        p(style="color:var(--muted)") Hồ sơ đã được xử lý ở trạng thái:
+        span(class=`badge badge-${submission.status}` style="margin-bottom:12px")= submission.status
+        if submission.reviewNote
+          .card(style="background:var(--surface-alt);box-shadow:none;margin-top:12px")
+            strong Nhận xét của HR/Admin:
+            p(style="margin:6px 0 0")= submission.reviewNote
