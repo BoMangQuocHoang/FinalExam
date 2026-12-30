@@ -8,16 +8,18 @@
 
 - **Tên đề tài:** 04. Onboarding – Hội nhập nhân viên (**OnboardFlow**)
 - **Repository GitHub:** https://github.com/BoMangQuocHoang/FinalExam
-- **Website Quản trị & PWA (HTTPS Production):** https://onboardflow-bo-mang-quoc-hoang.vercel.app
-- **REST API Base URL (HTTPS):** https://onboardflow-bo-mang-quoc-hoang.vercel.app/api
-- **Kiến trúc:** Một hệ thống — Hai nền tảng (Website Quản trị + PWA & React Native Expo App) dùng chung Backend Express REST API và MongoDB Atlas.
-- **Tài khoản demo (đã seed sẵn trên MongoDB Atlas):**
+- **Website Quản trị & PWA (HTTPS Production):** https://onboardflow-coral.vercel.app (hoặc https://onboardflow-bo-mang-quoc-hoang.vercel.app)
+- **REST API Base URL (HTTPS):** https://onboardflow-coral.vercel.app/api
+- **Kiến trúc:** Một hệ thống — Hai nền tảng (Website Quản trị + PWA & React Native Expo App) dùng chung Backend Express REST API và MongoDB Atlas (mọi thao tác thêm/sửa/xóa đều lưu bền vững trên MongoDB Atlas, không bị mất khi đăng xuất).
+- **Tài khoản demo (đã đồng bộ email theo đúng họ tên trên MongoDB Atlas):**
 
 | Vai trò | Họ tên | Email | Mật khẩu mặc định | Nền tảng sử dụng |
 |---|---|---|---|---|
 | `ADMIN` (Quản trị HR) | Lê Thị Hồng Hạnh | `admin@onboardflow.local` | `Admin@123` | Website (`/dashboard`, `/employees`, `/tasks`, `/mentors`, `/submissions`, `/questions`, `/documents`, `/departments`, `/reports`) |
-| `EMPLOYEE` (Nhân viên) | Trần Minh Quân | `an.nguyen@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
-| `EMPLOYEE` (Nhân viên) | Vũ Ngọc Mai | `binh.tran@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
+| `EMPLOYEE` (Nhân viên) | Trần Minh Quân | `minh.quan@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
+| `EMPLOYEE` (Nhân viên) | Vũ Ngọc Mai | `ngoc.mai@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
+
+- **Đội ngũ Mentor mặc định:** Phạm Quốc Bảo (`quoc.bao@onboardflow.local`), Đặng Hoàng Nam (`hoang.nam@onboardflow.local`), Bùi Thu Thảo (`thu.thao@onboardflow.local`).
 
 ---
 
@@ -203,3 +205,24 @@ npx expo start
 | T09 | Sửa/xóa hồ sơ đã `SUBMITTED`; xóa Task đã có hồ sơ | Trả `409`, dữ liệu giữ nguyên |
 | T10 | Lưu yêu thích nhiệm vụ trên Mobile, đóng mở app & đổi tài khoản | Lưu riêng theo `userId` trong `AsyncStorage` |
 | T11 | Cài PWA trên trình duyệt / Build APK Expo trỏ HTTPS | Chạy ổn định không phụ thuộc localhost |
+
+---
+
+## 10. Ảnh minh chứng thực tế thao tác hệ thống
+
+Các ảnh dưới đây được chụp trực tiếp trên bản triển khai HTTPS production (https://onboardflow-coral.vercel.app) kết nối MongoDB Atlas:
+
+### 10.1. Dashboard Quản trị HR (Desktop)
+Hiển thị 4 thẻ KPI tổng quan, biểu đồ donut **Tiến độ hội nhập**, biểu đồ cột **Nhiệm vụ theo trạng thái**, danh sách **Minh chứng gần đây**, **Nhân viên mới** và **Hỏi đáp gần đây**.
+
+![Dashboard Quản trị OnboardFlow trên Desktop](docs/screenshots/01-admin-dashboard-desktop.png)
+
+### 10.2. Giao diện Quản lý Nhân viên trên Di động (Mobile 390×844)
+Bố cục tự động chuyển sang 1 cột gọn gàng trên điện thoại, form thêm nhân viên ở trên, danh sách nhân viên có thanh cuộn ngang mượt mà ở dưới với bộ email đã đồng bộ (`ngoc.mai@onboardflow.local`, `minh.quan@onboardflow.local`).
+
+![Giao diện Quản lý Nhân viên trên Di động](docs/screenshots/02-admin-employees-mobile.png)
+
+### 10.3. Màn hình Nhân viên Hội nhập (`/my-onboarding` — Trần Minh Quân)
+Hiển thị tiến độ hội nhập (25%), danh sách 4 nhiệm vụ công bố kèm trạng thái (`APPROVED`, `SUBMITTED`, `Chưa thực hiện`), minh chứng đã nộp kèm nhận xét HR và kho tài liệu hội nhập.
+
+![Màn hình Hội nhập Nhân viên Trần Minh Quân](docs/screenshots/03-employee-onboarding-checklist.png)
