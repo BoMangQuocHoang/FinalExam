@@ -22,7 +22,7 @@
       "expo-secure-store"
     ],
     "extra": {
-      "apiBaseUrl": "http://10.0.2.2:3000/api"
+      "apiBaseUrl": "https://onboardflow-bo-mang-quoc-hoang.vercel.app/api"
     }
   }
 }

@@ -4,17 +4,20 @@
 
 ---
 
-## Thông tin dự án & Tài khoản Demo
+## Thông tin dự án & Liên kết triển khai
 
 - **Tên đề tài:** 04. Onboarding – Hội nhập nhân viên (**OnboardFlow**)
-- **Kiến trúc:** Một hệ thống — Hai nền tảng (Website Quản trị + PWA & React Native Expo App) dùng chung Backend Express REST API và MongoDB.
-- **Tài khoản demo (tạo từ `npm run seed`):**
+- **Repository GitHub:** https://github.com/BoMangQuocHoang/FinalExam
+- **Website Quản trị & PWA (HTTPS Production):** https://onboardflow-bo-mang-quoc-hoang.vercel.app
+- **REST API Base URL (HTTPS):** https://onboardflow-bo-mang-quoc-hoang.vercel.app/api
+- **Kiến trúc:** Một hệ thống — Hai nền tảng (Website Quản trị + PWA & React Native Expo App) dùng chung Backend Express REST API và MongoDB Atlas.
+- **Tài khoản demo (đã seed sẵn trên MongoDB Atlas):**
 
-| Vai trò | Email | Mật khẩu mặc định | Nền tảng sử dụng |
-|---|---|---|---|
-| `ADMIN` (HR / Quản trị) | `admin@onboardflow.local` | `Admin@123` | Website (`/dashboard`, `/tasks`, `/mentors`, `/submissions`, `/questions`) |
-| `EMPLOYEE` (Nhân viên An) | `an.nguyen@onboardflow.local` | `Employee@123` | Mobile Expo App & Web đối chiếu (`/my-onboarding`) |
-| `EMPLOYEE` (Nhân viên Bình) | `binh.tran@onboardflow.local` | `Employee@123` | Mobile Expo App & Web đối chiếu (`/my-onboarding`) |
+| Vai trò | Họ tên | Email | Mật khẩu mặc định | Nền tảng sử dụng |
+|---|---|---|---|---|
+| `ADMIN` (Quản trị HR) | Lê Thị Hồng Hạnh | `admin@onboardflow.local` | `Admin@123` | Website (`/dashboard`, `/employees`, `/tasks`, `/mentors`, `/submissions`, `/questions`, `/documents`, `/departments`, `/reports`) |
+| `EMPLOYEE` (Nhân viên) | Trần Minh Quân | `an.nguyen@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
+| `EMPLOYEE` (Nhân viên) | Vũ Ngọc Mai | `binh.tran@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
 
 ---
 
@@ -102,7 +105,7 @@ Hệ thống gồm `users` (tài khoản) và **06 collection nghiệp vụ**: `
 
 ## 6. Thiết kế REST API (26 Endpoints)
 
-- **Base URL:** `http://localhost:3000/api` (hoặc `https://<host>/api` khi deploy).
+- **Base URL:** `https://onboardflow-bo-mang-quoc-hoang.vercel.app/api` (hoặc `http://localhost:3000/api` khi chạy cục bộ).
 - **Quy ước phản hồi:** Thành công trả `{ "data": ... }` (`200`/`201`) hoặc `204 No Content` (`DELETE`); lỗi trả `{ "error": { "code": "...", "message": "..." } }` với mã `400`, `401`, `403`, `404`, `409`, `500`.
 - **Postman Collection:** Import [OnboardFlow.postman_collection.json](postman/OnboardFlow.postman_collection.json) và [OnboardFlow.postman_environment.json](postman/OnboardFlow.postman_environment.json).
 

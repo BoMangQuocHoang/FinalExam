@@ -9,10 +9,8 @@ export function getDefaultApiBaseUrl() {
     return process.env.EXPO_PUBLIC_API_URL;
   }
   const extraUrl = Constants.expoConfig?.extra?.apiBaseUrl;
-  if (Platform.OS === 'android') {
-    return extraUrl || 'http://10.0.2.2:3000/api';
-  }
-  return 'http://localhost:3000/api';
+  if (extraUrl) return extraUrl;
+  return Platform.OS === 'android' ? 'http://10.0.2.2:3000/api' : 'http://localhost:3000/api';
 }
 
 let cachedBaseUrl = getDefaultApiBaseUrl();
