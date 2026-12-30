@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onboardflow-pwa-v13';
+const CACHE_NAME = 'onboardflow-pwa-v14';
 const STATIC_ASSETS = [
   '/css/styles.css',
   '/js/app.js',

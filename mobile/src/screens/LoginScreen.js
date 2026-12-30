@@ -27,7 +27,7 @@ export function LoginScreen() {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [department, setDepartment] = useState(DEPARTMENTS[0]);
-  const [email, setEmail] = useState('an.nguyen@onboardflow.local');
+  const [email, setEmail] = useState('minh.quan@onboardflow.local');
   const [password, setPassword] = useState('Employee@123');
   const [apiUrl, setApiUrl] = useState(getCurrentApiBaseUrl());
   const [showApiConfig, setShowApiConfig] = useState(false);
@@ -142,7 +142,7 @@ export function LoginScreen() {
             onChangeText={setEmail}
             autoCapitalize="none"
             keyboardType="email-address"
-            placeholder="an.nguyen@onboardflow.local"
+            placeholder="minh.quan@onboardflow.local"
           />
 
           <Text style={styles.label}>Mat khau *</Text>
@@ -175,20 +175,20 @@ export function LoginScreen() {
               <Pressable
                 style={styles.chip}
                 onPress={() => {
-                  setEmail('an.nguyen@onboardflow.local');
+                  setEmail('minh.quan@onboardflow.local');
                   setPassword('Employee@123');
                 }}
               >
-                <Text style={styles.chipText}>Demo NV An</Text>
+                <Text style={styles.chipText}>Demo NV Quan</Text>
               </Pressable>
               <Pressable
                 style={styles.chip}
                 onPress={() => {
-                  setEmail('binh.tran@onboardflow.local');
+                  setEmail('ngoc.mai@onboardflow.local');
                   setPassword('Employee@123');
                 }}
               >
-                <Text style={styles.chipText}>Demo NV Binh</Text>
+                <Text style={styles.chipText}>Demo NV Mai</Text>
               </Pressable>
             </View>
           ) : null}
