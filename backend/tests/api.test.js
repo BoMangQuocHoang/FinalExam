@@ -52,13 +52,13 @@ test.before(async () => {
 
   const empALogin = await req('/api/auth/login', {
     method: 'POST',
-    body: { email: 'an.nguyen@onboardflow.local', password: env.demoEmployeePassword },
+    body: { email: 'minh.quan@onboardflow.local', password: env.demoEmployeePassword },
   });
   empAToken = empALogin.json.data.token;
 
   const empBLogin = await req('/api/auth/login', {
     method: 'POST',
-    body: { email: 'binh.tran@onboardflow.local', password: env.demoEmployeePassword },
+    body: { email: 'ngoc.mai@onboardflow.local', password: env.demoEmployeePassword },
   });
   empBToken = empBLogin.json.data.token;
 
@@ -306,7 +306,7 @@ test('Employees, Departments, Documents CRUD, CSV export & file upload validatio
   });
   assert.equal(csvRes.status, 200);
   const csvText = await csvRes.text();
-  assert.ok(csvText.includes('an.nguyen@onboardflow.local'));
+  assert.ok(csvText.includes('minh.quan@onboardflow.local'));
 
   // File upload rejects disallowed MIME type (.txt -> 400)
   const badForm = new FormData();

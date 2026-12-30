@@ -27,7 +27,7 @@
             "url": "{{baseUrl}}/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\"email\":\"an.nguyen@onboardflow.local\",\"password\":\"Employee@123\"}"
+              "raw": "{\"email\":\"minh.quan@onboardflow.local\",\"password\":\"Employee@123\"}"
             }
           }
         },

@@ -42,8 +42,14 @@ function createApp() {
   app.use(express.static(path.join(__dirname, '../public')));
 
   app.get('/health', (_req, res) => res.json({ data: { status: 'ok' } }));
-  app.use('/api', apiRoutes);
-  app.use('/', webRoutes);
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  }, apiRoutes);
+  app.use('/', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  }, webRoutes);
 
   app.use((req, res) => {
     if (req.originalUrl.startsWith('/api')) {

@@ -26,7 +26,11 @@ exports.login = asyncHandler(async (req, res) => {
 });
 
 exports.logout = (_req, res) => {
-  res.clearCookie('onboard_token');
+  res.clearCookie('onboard_token', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: env.isProd,
+  });
   res.json({ data: { loggedOut: true } });
 };
 
