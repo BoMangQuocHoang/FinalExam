@@ -1,0 +1,186 @@
+extends layout
+
+block content
+  //- Tier 1: Executive Welcome Banner + 4 Rich KPI Cards
+  .exec-hero
+    .exec-hero-content
+      span.exec-pill Trung tâm điều phối hội nhập
+      h1.exec-title= `Xin chào, ${currentUser.name}`
+      p.exec-desc Theo dõi tiến độ nhân viên mới, duyệt minh chứng hoàn thành và phản hồi câu hỏi theo thời gian thực.
+      .row-flex(style="gap:10px;flex-wrap:wrap;margin-top:14px")
+        a.btn.btn-accent(href="/tasks/new") + Tạo nhiệm vụ mới
+        a.btn.btn-glass-dark(href="/submissions?status=SUBMITTED")= `Nghiệm thu chờ duyệt (${stats.summary.submittedCount})`
+        a.btn.btn-glass-dark(href="/api/reports/export.csv") ⬇ Xuất CSV
+    .exec-hero-media
+      img(src="/images/hero-onboarding.jpg" alt="Đội ngũ hội nhập")
+
+  section.kpi-grid(aria-label="Chỉ số tổng quan")
+    .kpi-card.kpi-indigo
+      .kpi-head
+        .kpi-icon.ico-indigo
+          svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
+            path(d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2")
+            circle(cx="9" cy="7" r="4")
+        span.kpi-tag Hoạt động
+      .kpi-label Nhân viên mới
+      .kpi-value.tabular= stats.summary.employeeCount
+      .kpi-foot Đang trong lộ trình hội nhập
+    .kpi-card.kpi-teal
+      .kpi-head
+        .kpi-icon.ico-teal
+          svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
+            path(d="M9 11l3 3L22 4")
+            path(d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11")
+        span.kpi-tag Checklist
+      .kpi-label Nhiệm vụ công bố
+      .kpi-value.tabular= stats.summary.publishedTasks
+      .kpi-foot= `${stats.summary.draftTasks} bản nháp chưa mở`
+    .kpi-card.kpi-amber
+      .kpi-head
+        .kpi-icon.ico-amber
+          svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
+            circle(cx="12" cy="12" r="10")
+            polyline(points="12 6 12 12 16 14")
+        span.kpi-tag Cần xử lý
+      .kpi-label Chờ nghiệm thu
+      .kpi-value.tabular= stats.summary.submittedCount
+      .kpi-foot= `${stats.summary.approvedCount} minh chứng đã đạt`
+    .kpi-card.kpi-emerald
+      .kpi-head
+        .kpi-icon.ico-emerald
+          svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
+            polyline(points="22 7 13.5 15.5 8.5 10.5 2 17")
+            polyline(points="16 7 22 7 22 13")
+        span.kpi-tag Tiến độ
+      .kpi-label Tỉ lệ hoàn thành
+      .kpi-value.tabular= `${stats.summary.completionRate}%`
+      .progress-track(style="margin-top:8px")
+        - const overallTier = stats.summary.completionRate >= 75 ? 'high' : stats.summary.completionRate >= 30 ? 'mid' : 'low'
+        div(class=`progress-fill prog-fill-${overallTier}` style=`width:${stats.summary.completionRate}%`)
+
+  //- Tier 2: Analytics — Complete Pro Donut + Y-Axis Bar Chart
+  section.analytics-grid(aria-label="Biểu đồ tiến độ")
+    .card
+      .card-head
+        div
+          h2.card-title Tiến độ hội nhập
+          p.card-sub Phân bổ trạng thái checklist toàn công ty
+        - const totalTurns = stats.summary.employeeCount * stats.summary.publishedTasks
+        span.badge.badge-neutral.tabular= `${totalTurns} lượt`
+      - const p = stats.progress
+      - const cPending = stats.taskStatus[0] ? stats.taskStatus[0].count : 0
+      - const cProg = stats.taskStatus[1] ? stats.taskStatus[1].count : 0
+      - const cDone = stats.taskStatus[2] ? stats.taskStatus[2].count : 0
+      - const stop1 = p.completedPct
+      - const stop2 = Math.min(100, p.completedPct + p.inProgressPct)
+      .donut-layout
+        .donut-ring(style=`background:conic-gradient(#059669 0% ${stop1}%, #f59e0b ${stop1}% ${stop2}%, #3b82f6 ${stop2}% 100%)` role="img" aria-label=`Tiến độ hoàn thành ${p.completedPct}%`)
+          .donut-hole
+            span.donut-pct.tabular= `${p.completedPct}%`
+            span.donut-sub Hoàn thành
+        .donut-legend
+          .legend-item
+            .legend-row
+              span.legend-dot(style="background:#059669")
+              span.legend-label Đã hoàn thành
+              span.legend-count.tabular= `${cDone} lượt`
+              strong.tabular= `${p.completedPct}%`
+            .mini-bar
+              .mini-fill(style=`width:${p.completedPct}%;background:#059669`)
+          .legend-item
+            .legend-row
+              span.legend-dot(style="background:#f59e0b")
+              span.legend-label Đang thực hiện
+              span.legend-count.tabular= `${cProg} lượt`
+              strong.tabular= `${p.inProgressPct}%`
+            .mini-bar
+              .mini-fill(style=`width:${p.inProgressPct}%;background:#f59e0b`)
+          .legend-item
+            .legend-row
+              span.legend-dot(style="background:#3b82f6")
+              span.legend-label Chưa bắt đầu
+              span.legend-count.tabular= `${cPending} lượt`
+              strong.tabular= `${p.pendingPct}%`
+            .mini-bar
+              .mini-fill(style=`width:${p.pendingPct}%;background:#3b82f6`)
+
+    .card
+      .card-head
+        div
+          h2.card-title Nhiệm vụ theo trạng thái
+          p.card-sub Số lượng và tỉ trọng lượt thực hiện theo giai đoạn
+        a.link-action(href="/tasks") Quản lý nhiệm vụ →
+      - const maxVal = Math.max(1, cPending, cProg, cDone)
+      - const midVal = Math.ceil(maxVal / 2)
+      .chart-frame
+        .chart-yaxis.tabular
+          span= maxVal
+          span= midVal
+          span 0
+        .bar-chart
+          each item in stats.taskStatus
+            - const share = totalTurns > 0 ? Math.round((item.count / totalTurns) * 100) : 0
+            .bar-col
+              .bar-value.tabular= item.count
+              .bar-track
+                .bar-fill(class=`bar-${item.key}` style=`height:${item.heightPct}%` title=`${item.label}: ${item.count} lượt (${share}%)`)
+              .bar-label= item.label
+              .bar-share.tabular= `${share}%`
+
+  //- Tier 3: Activity & Secondary Lists (with Bold Dark List Headers)
+  section.activity-grid(aria-label="Hoạt động gần đây")
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h2.card-title Minh chứng gần đây
+          p.card-sub Hồ sơ nhân viên mới nộp hoặc vừa nghiệm thu
+        a.link-on-dark(href="/submissions") Xem tất cả →
+      .card-body-pad
+        if stats.recentSubmissions.length === 0
+          .empty-state Chưa có minh chứng nào được gửi.
+        else
+          .list-rows
+            each sub in stats.recentSubmissions
+              .list-row
+                .row-flex(style="min-width:0;flex:1")
+                  +avatarEl(sub.employeeId && sub.employeeId.avatarUrl, sub.employeeId ? sub.employeeId.name : 'NV', 'avatar-md')
+                  div(style="min-width:0")
+                    .row-title= sub.taskId ? sub.taskId.title : '—'
+                    .row-meta= sub.employeeId ? `${sub.employeeId.name} · ${sub.employeeId.department}` : 'Nhân viên'
+                .row-flex(style="gap:10px;flex-shrink:0")
+                  span(class=`badge badge-${sub.status}`)= sub.status
+                  a.btn.btn-secondary.btn-sm(href=`/submissions/${sub._id}`) Chi tiết
+
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h2.card-title Nhân viên mới & Hỏi đáp
+          p.card-sub= `${stats.summary.openQuestions} câu hỏi đang chờ phản hồi`
+        a.link-on-dark(href="/employees") Danh sách →
+      .card-body-pad
+        if employees.length === 0
+          .empty-state Chưa có nhân viên mới nào.
+        else
+          .list-rows
+            each emp in employees
+              - const pct = emp.progressPct || 0
+              - const tier = pct >= 75 ? 'high' : pct >= 30 ? 'mid' : 'low'
+              .list-row
+                .row-flex(style="min-width:0;flex:1")
+                  +avatarEl(emp.avatarUrl, emp.name, 'avatar-md')
+                  div(style="min-width:0")
+                    .row-title= emp.name
+                    .row-meta= `${emp.jobTitle} · ${emp.department}`
+                span(class=`badge prog-badge-${tier} tabular`)= `${pct}%`
+
+        if stats.recentQuestions.length > 0
+          .sub-divider
+            span Câu hỏi gần đây
+            a.link-action(href="/questions") Giải đáp →
+          .list-rows
+            each q in stats.recentQuestions
+              .list-row
+                div(style="min-width:0;flex:1")
+                  .row-title(style="font-weight:500")= q.question
+                  .row-meta= q.employeeId ? q.employeeId.name : ''
+                span(class=`badge badge-${q.status}`)= q.status

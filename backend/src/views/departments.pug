@@ -1,0 +1,62 @@
+extends layout
+
+block content
+  - const totalEmp = departments.reduce((s, d) => s + (d.employeeCount || 0), 0)
+  - const totalMen = departments.reduce((s, d) => s + (d.mentorCount || 0), 0)
+  .page-hero.hero-rose
+    div
+      span.page-hero-eyebrow Cơ cấu tổ chức
+      h1 Đơn vị & Phòng ban
+      p Quản lý các bộ phận chuyên môn, trưởng đơn vị và phân bổ nguồn lực hội nhập.
+    .hero-stats
+      .hero-stat-pill
+        strong.tabular= departments.length
+        span Phòng ban
+      .hero-stat-pill
+        strong.tabular= totalEmp
+        span Nhân viên
+      .hero-stat-pill
+        strong.tabular= totalMen
+        span Mentor
+
+  .grid-2(style="grid-template-columns:minmax(280px,1fr) minmax(0,2fr);align-items:start")
+    .card(style="padding:0;overflow:hidden")
+      .list-banner-head
+        div
+          h3.card-title + Thêm phòng ban mới
+          p.card-sub Tự động hiển thị ở form đăng ký nhân viên
+      .card-body-pad
+        form(onsubmit="handleDepartmentCreate(event)")
+          .field
+            label.label Tên phòng ban *
+            input.input(type="text" name="name" required placeholder="VD: Marketing & Tăng trưởng")
+          .field
+            label.label Mã đơn vị *
+            input.input(type="text" name="code" required placeholder="VD: MKT")
+          .field
+            label.label Trưởng bộ phận
+            input.input(type="text" name="managerName" placeholder="VD: Phạm Minh Quân")
+          .field
+            label.label Mô tả ngắn
+            textarea.textarea(name="description" rows="3" placeholder="Chức năng và nhiệm vụ chính...")
+          button.btn.btn-primary(type="submit" style="width:100%") + Tạo phòng ban
+
+    .grid-cards(style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))")
+      each dept in departments
+        .dept-card
+          .dept-card-top
+            span.badge(style="background:rgba(255,255,255,0.16);color:#fff")= dept.code
+            button.btn.btn-danger.btn-sm(type="button" onclick=`deleteDepartment('${dept._id}')` style="padding:4px 10px") Xóa
+          .dept-card-body
+            div
+              h3(style="margin:0 0 4px;font-size:1.05rem")= dept.name
+              if dept.managerName
+                div(style="font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:6px")= `Quản lý: ${dept.managerName}`
+              p(style="margin:0;font-size:0.84rem;color:var(--muted)")= dept.description || 'Đơn vị thuộc hệ thống OnboardFlow.'
+            .dept-metrics
+              .dept-metric-box
+                strong.tabular= dept.employeeCount
+                small Nhân viên mới
+              .dept-metric-box
+                strong.tabular= dept.mentorCount
+                small Mentor phụ trách

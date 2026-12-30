@@ -1,0 +1,309 @@
+{
+  "info": {
+    "name": "OnboardFlow REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Auth & Profile",
+      "item": [
+        {
+          "name": "POST /auth/login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@onboardflow.local\",\"password\":\"Admin@123\"}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login (Employee An)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"an.nguyen@onboardflow.local\",\"password\":\"Employee@123\"}"
+            }
+          }
+        },
+        {
+          "name": "GET /profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/profile"
+          }
+        },
+        {
+          "name": "PUT /profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/profile",
+            "body": { "mode": "raw", "raw": "{\"name\":\"Nguyen Van An\"}" }
+          }
+        },
+        {
+          "name": "GET /users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Mentors",
+      "item": [
+        {
+          "name": "GET /mentors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/mentors"
+          }
+        },
+        {
+          "name": "POST /mentors (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/mentors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Tran Minh Khoa\",\"email\":\"khoa.tran@onboardflow.local\",\"department\":\"Product\",\"title\":\"Product Lead\",\"specialty\":\"Product discovery\"}"
+            }
+          }
+        },
+        {
+          "name": "PUT /mentors/:id (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/mentors/{{mentorId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Tran Minh Khoa\",\"email\":\"khoa.tran@onboardflow.local\",\"department\":\"Product\",\"title\":\"Head of Product\",\"specialty\":\"Product strategy\"}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /mentors/:id (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/mentors/{{mentorId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Tasks",
+      "item": [
+        {
+          "name": "GET /tasks",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tasks?category=ALL"
+          }
+        },
+        {
+          "name": "POST /tasks (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Doc tai lieu kien truc he thong\",\"category\":\"ROLE\",\"description\":\"Doc kien truc microservice va API noi bo.\",\"mentorId\":\"{{mentorId}}\",\"dueDays\":4,\"isPublished\":true}"
+            }
+          }
+        },
+        {
+          "name": "GET /tasks/:id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "PUT /tasks/:id (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Doc tai lieu kien truc he thong (Cap nhat)\",\"category\":\"ROLE\",\"description\":\"Doc kien truc microservice va API noi bo.\",\"mentorId\":\"{{mentorId}}\",\"dueDays\":5,\"isPublished\":true}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /tasks/:id (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Submissions",
+      "item": [
+        {
+          "name": "GET /submissions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/submissions"
+          }
+        },
+        {
+          "name": "POST /submissions (Employee DRAFT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/submissions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"taskId\":\"{{taskId}}\",\"evidenceNote\":\"Da doc xong tai lieu kien truc.\",\"evidenceUrl\":\"https://intra.onboardflow.local/doc-read\",\"employeeConfirmed\":true}"
+            }
+          }
+        },
+        {
+          "name": "PUT /submissions/:id (Employee DRAFT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/submissions/{{submissionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"evidenceNote\":\"Da doc xong va ghi chu cau hoi.\",\"employeeConfirmed\":true}"
+            }
+          }
+        },
+        {
+          "name": "PUT /submissions/:id/submit (Employee)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/submissions/{{submissionId}}/submit",
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "PUT /submissions/:id/review (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/submissions/{{submissionId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"decision\":\"APPROVED\",\"reviewNote\":\"Minh chung hop le.\"}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /submissions/:id (Employee DRAFT)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/submissions/{{submissionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Questions & Dashboard",
+      "item": [
+        {
+          "name": "GET /questions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/questions"
+          }
+        },
+        {
+          "name": "POST /questions (Employee)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"taskId\":\"{{taskId}}\",\"question\":\"Tai lieu kien truc phan API nam o thu muc nao a?\"}"
+            }
+          }
+        },
+        {
+          "name": "PUT /questions/:id (Admin Answer)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/questions/{{questionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answer\":\"Nam trong thu muc docs/architecture tren GitLab noi bo nhe.\"}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /questions/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/questions/{{questionId}}"
+          }
+        },
+        {
+          "name": "GET /dashboard (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}

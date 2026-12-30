@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quy định bảo mật tài khoản & xác thực 2FA — OnboardFlow</title>
+  <style>
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:32px 16px;line-height:1.65}
+    .doc{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -10px rgba(15,23,42,.1)}
+    .head{background:linear-gradient(135deg,#18181b,#991b1b);color:#fff;padding:28px 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700;margin-bottom:8px}
+    h1{margin:0 0 6px;font-size:1.6rem} .meta{font-size:.86rem;opacity:.85}
+    .btn{background:#fff;color:#0f172a;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .body{padding:28px 32px} h2{color:#991b1b;font-size:1.1rem;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-top:24px}
+    .callout{background:#fef2f2;border-left:4px solid #dc2626;padding:12px 16px;border-radius:8px;margin:14px 0}
+    @media print{body{background:#fff;padding:0}.doc{box-shadow:none;border:none}.btn{display:none}}
+  </style>
+</head>
+<body>
+  <article class="doc">
+    <header class="head">
+      <div>
+        <span class="badge">POLICY · AN TOÀN THÔNG TIN</span>
+        <h1>Quy định bảo mật tài khoản & xác thực 2FA</h1>
+        <div class="meta">Phụ trách: Bùi Thu Thảo (Chuyên gia Bảo mật) · Bắt buộc hoàn thành trong 48 giờ đầu</div>
+      </div>
+      <button class="btn" onclick="window.print()">🖨 In / Lưu PDF</button>
+    </header>
+    <div class="body">
+      <div class="callout"><strong>Nguyên tắc bắt buộc:</strong> Tuyệt đối không chia sẻ mật khẩu, mã OTP, khóa SSH cá nhân hoặc commit file <code>.env</code> chứa khóa bí mật lên kho mã nguồn.</div>
+      <h2>1. Thiết lập mật khẩu & Xác thực 2 yếu tố (2FA)</h2>
+      <ol>
+        <li>Sử dụng trình quản lý mật khẩu công ty cấp, độ dài tối thiểu 14 ký tự và không dùng lại mật khẩu cá nhân.</li>
+        <li>Kích hoạt 2FA (Authenticator App hoặc khóa bảo mật phần cứng) cho Email, Git và cổng VPN.</li>
+        <li>Lưu bộ mã khôi phục (Recovery Codes) trong két mật khẩu, không chụp ảnh lưu lên máy cá nhân.</li>
+      </ol>
+      <h2>2. Khóa SSH & Kết nối VPN</h2>
+      <ul>
+        <li>Tạo khóa Ed25519 (<code>ssh-keygen -t ed25519</code>) có đặt passphrase trước khi thêm vào Git nội bộ.</li>
+        <li>Luôn bật VPN công ty khi truy cập môi trường staging hoặc cơ sở dữ liệu phát triển từ bên ngoài văn phòng.</li>
+      </ul>
+      <h2>3. Minh chứng cần nộp trên OnboardFlow</h2>
+      <p>Ghi rõ thời điểm hoàn tất kích hoạt 2FA và đính kèm mã xác nhận khóa học nhận thức bảo mật (không chụp lộ mã QR hay mã OTP).</p>
+    </div>
+  </article>
+</body>
+</html>

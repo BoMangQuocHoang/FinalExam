@@ -1,0 +1,107 @@
+extends layout
+
+block content
+  - const empTier = progress >= 75 ? 'high' : progress >= 30 ? 'mid' : 'low'
+  .exec-hero
+    .exec-hero-content
+      span.exec-pill Chế độ xem & đối chiếu dữ liệu Android
+      h1.exec-title= `Hồ sơ hội nhập của ${currentUser.name}`
+      p.exec-desc= `Tiến độ đạt ${progress}%. Trang web giúp bạn đối chiếu kết quả đồng bộ từ Ứng dụng Android (Expo). Mọi thao tác nộp minh chứng, đặt câu hỏi và xác nhận hoàn thành được thực hiện trực tiếp trên ứng dụng di động.`
+      .progress-track(style="max-width:340px;margin-top:12px;background:rgba(255,255,255,0.2)")
+        div(class=`progress-fill prog-fill-${empTier}` style=`width:${progress}%`)
+      .row-flex(style="margin-top:14px;gap:10px;flex-wrap:wrap")
+        button.btn.btn-accent.btn-sm(type="button" onclick="triggerPwaInstall()") 📲 Mở hướng dẫn cài Android
+        button.btn.btn-glass-dark.btn-sm(type="button" onclick="window.location.reload()") ↻ Làm mới dữ liệu từ Android
+    .exec-hero-media
+      img(src="/images/hero-onboarding.jpg" alt="Không gian hội nhập")
+
+  .grid-2(style="align-items:start")
+    div
+      .card(style="padding:0;overflow:hidden;margin-bottom:16px")
+        .list-banner-head
+          div
+            h2.card-title= `Checklist nhiệm vụ được giao (${tasks.length})`
+            p.card-sub Thực hiện và nộp minh chứng trên ứng dụng Android
+      each task in tasks
+        .card(style="margin-bottom:14px")
+          img.card-media(src=(task.imageUrl || '/images/office-desk.jpg') alt=task.title style="height:136px")
+          .row-between(style="margin-bottom:6px")
+            span(class=`badge badge-${task.category}`)= task.category
+            if task.mySubmission
+              span(class=`badge badge-${task.mySubmission.status}`)= task.mySubmission.status
+            else
+              span.badge.badge-DRAFT Chưa thực hiện
+          h3(style="margin:6px 0;font-size:1rem")= task.title
+          p(style="margin:0 0 10px;color:var(--muted);font-size:0.86rem")= task.description
+          .row-between
+            .row-flex
+              +avatarEl(task.mentorId && task.mentorId.avatarUrl, task.mentorId ? task.mentorId.name : 'Mentor', 'avatar-sm')
+              div
+                div(style="font-size:0.84rem;font-weight:600")= `Mentor: ${task.mentorId ? task.mentorId.name : ''}`
+                div(style="font-size:0.75rem;color:var(--muted)")= `Hạn: Ngày thứ ${task.dueDays}`
+            span(style="font-size:0.76rem;color:var(--accent);font-weight:600") Tác nghiệp trên Android
+
+    div
+      .card(style="padding:0;overflow:hidden;margin-bottom:16px")
+        .list-banner-head
+          div
+            h2.card-title= `Minh chứng của tôi (${submissions.length})`
+            p.card-sub Đồng bộ trực tiếp từ ứng dụng Android để đối chiếu
+        .card-body-pad
+          if submissions.length === 0
+            .empty-state Bạn chưa tạo minh chứng nào trên ứng dụng Android.
+          else
+            each sub in submissions
+              .card(style="margin-bottom:12px;background:var(--surface-subtle);box-shadow:none")
+                .row-between(style="margin-bottom:6px")
+                  strong(style="font-size:0.92rem")= sub.taskId ? sub.taskId.title : 'Nhiệm vụ'
+                  span(class=`badge badge-${sub.status}`)= sub.status
+                p(style="margin:6px 0 8px;font-size:0.86rem;color:var(--text-secondary)")= sub.evidenceNote || '(Bản nháp chưa có nội dung)'
+                .row-flex(style="gap:8px;flex-wrap:wrap;margin-bottom:6px")
+                  if sub.employeeConfirmed
+                    span.badge.badge-APPROVED ✓ Đã xác nhận hoàn thành
+                  else
+                    span.badge.badge-DRAFT Chưa xác nhận hoàn thành
+                if sub.evidenceUrl
+                  if /\.(jpg|jpeg|png|webp)$/i.test(sub.evidenceUrl)
+                    a(href=sub.evidenceUrl target="_blank" rel="noopener")
+                      img(src=sub.evidenceUrl alt="Ảnh minh chứng" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin:6px 0 8px")
+                  a.btn.btn-secondary.btn-sm(href=sub.evidenceUrl target="_blank" rel="noopener") 📄 Mở minh chứng minh họa →
+                if sub.reviewNote
+                  .qa-answer-box(style="margin-top:10px;padding:10px 12px")
+                    strong(style="color:var(--accent);display:block;font-size:0.78rem") Nhận xét nghiệm thu của HR:
+                    span(style="font-size:0.84rem")= sub.reviewNote
+
+      if documents && documents.length > 0
+        .card(style="padding:0;overflow:hidden;margin-bottom:16px")
+          .list-banner-head
+            div
+              h2.card-title= `Tài liệu hội nhập (${documents.length})`
+              p.card-sub Sổ tay, quy định bảo mật và hướng dẫn nội bộ
+          .card-body-pad
+            each doc in documents
+              .doc-card(style="margin-bottom:10px;box-shadow:none;background:var(--surface-subtle)")
+                .row-flex(style="align-items:flex-start;flex:1;min-width:0")
+                  .doc-ico= doc.category.slice(0, 3)
+                  div(style="min-width:0;flex:1")
+                    strong(style="font-size:0.9rem;display:block")= doc.title
+                    p(style="margin:4px 0 6px;font-size:0.8rem;color:var(--muted)")= doc.summary
+                    if doc.fileUrl
+                      a.link-action(href=doc.fileUrl target="_blank" rel="noopener") 📎 Mở / In tài liệu →
+
+      .card(style="padding:0;overflow:hidden")
+        .list-banner-head
+          div
+            h2.card-title= `Câu hỏi đã gửi (${questions.length})`
+            p.card-sub Đặt câu hỏi mới trên tab Hỏi đáp của ứng dụng Android
+        .card-body-pad
+          if questions.length === 0
+            .empty-state Bạn chưa đặt câu hỏi nào từ ứng dụng Android.
+          else
+            each q in questions
+              .card(style="margin-bottom:10px;background:var(--surface-subtle);box-shadow:none;padding:14px")
+                .row-between
+                  strong(style="font-size:0.88rem")= q.question
+                  span(class=`badge badge-${q.status}`)= q.status
+                if q.answer
+                  .qa-answer-box(style="margin-top:8px;padding:9px 12px")= `Trả lời từ HR/Mentor: ${q.answer}`
