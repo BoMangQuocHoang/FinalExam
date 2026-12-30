@@ -20,9 +20,26 @@ window.addEventListener('beforeinstallprompt', (e) => {
 async function triggerPwaInstall() {
   const modal = document.getElementById('pwaModal');
   const autoBox = document.getElementById('pwaAutoInstallBox');
+  const inAppBox = document.getElementById('pwaInAppBox');
+  const openChromeBtn = document.getElementById('pwaOpenChromeBtn');
   const urlInput = document.getElementById('pwaCurrentUrl');
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isInApp = /Zalo|FBAN|FBAV|Messenger|Instagram|Line|MicroMessenger|; wv\)/i.test(ua);
+
   if (urlInput) urlInput.value = window.location.origin;
   if (autoBox) autoBox.style.display = deferredPrompt ? 'flex' : 'none';
+  if (inAppBox) inAppBox.style.display = !deferredPrompt && isInApp ? 'block' : 'none';
+  if (openChromeBtn) {
+    if (isAndroid && isInApp) {
+      openChromeBtn.href = `intent://${window.location.host}${window.location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
+      openChromeBtn.style.display = 'inline-flex';
+    } else {
+      openChromeBtn.style.display = 'none';
+    }
+  }
+  switchPwaTab(isAndroid ? 'android' : isIOS ? 'ios' : 'desktop');
   if (modal) {
     modal.classList.add('open');
     return;

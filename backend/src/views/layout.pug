@@ -198,7 +198,11 @@ html(lang="vi")
         .pwa-modal-body
           #pwaAutoInstallBox.pwa-auto-box(style="display:none")
             span Trình duyệt hỗ trợ cài đặt trực tiếp chỉ với 1 chạm:
-            button.btn.btn-accent.btn-sm(type="button" onclick="runNativePwaInstall()") ⬇ Cài đặt ngay
+            button.btn.btn-primary.btn-sm(type="button" onclick="runNativePwaInstall()") ⬇ Cài đặt ngay
+          #pwaInAppBox.form-alert(style="display:none;margin-bottom:0")
+            div(style="font-weight:700;margin-bottom:4px") Bạn đang mở trong trình duyệt Zalo / Messenger
+            div(style="font-size:0.8rem;line-height:1.45;margin-bottom:8px") Trình duyệt tích hợp không hỗ trợ nút <strong>Cài đặt ngay</strong>. Hãy bấm nút <strong>⋯</strong> góc trên phải → <strong>Mở bằng trình duyệt (Chrome)</strong> rồi cài ứng dụng.
+            a#pwaOpenChromeBtn.btn.btn-primary.btn-sm(href="#" style="display:none;width:100%") Mở bằng Chrome để cài ngay →
           .pwa-tabs(role="tablist")
             button.pwa-tab.active(type="button" data-plat="android" onclick="switchPwaTab('android')") Android (Chrome)
             button.pwa-tab(type="button" data-plat="ios" onclick="switchPwaTab('ios')") iPhone (Safari)
