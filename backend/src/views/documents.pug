@@ -71,5 +71,5 @@ block content
                   strong(style="font-size:0.98rem;display:block")= doc.title
                   p(style="margin:5px 0 8px;font-size:0.84rem;color:var(--text-secondary)")= doc.summary
                   if doc.fileUrl
-                    a.link-action(href=doc.fileUrl target="_blank" rel="noopener") 📎 Mở / tải tài liệu →
+                    a.link-action(href=doc.fileUrl target=(/^https?:\/\//i.test(doc.fileUrl) ? '_blank' : null) rel=(/^https?:\/\//i.test(doc.fileUrl) ? 'noopener' : null)) 📎 Mở / tải tài liệu →
               button.btn.btn-danger.btn-sm(type="button" onclick=`deleteDocument('${doc._id}')`) Xóa

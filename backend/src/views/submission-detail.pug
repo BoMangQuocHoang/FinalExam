@@ -26,7 +26,7 @@ block content
       if submission.evidenceUrl
         .field
           .label Liên kết / Ảnh minh chứng
-          a(href=submission.evidenceUrl target="_blank" rel="noopener" style="color:var(--primary);font-weight:600")= submission.evidenceUrl
+          a(href=submission.evidenceUrl target=(/^https?:\/\//i.test(submission.evidenceUrl) ? '_blank' : null) rel=(/^https?:\/\//i.test(submission.evidenceUrl) ? 'noopener' : null) style="color:var(--primary);font-weight:600")= submission.evidenceUrl
           if /\.(jpg|jpeg|png|webp)$/i.test(submission.evidenceUrl)
             img(src=submission.evidenceUrl alt="Ảnh minh chứng" style="margin-top:10px;max-height:240px;border-radius:12px;border:1px solid var(--border);object-fit:cover")
       .field

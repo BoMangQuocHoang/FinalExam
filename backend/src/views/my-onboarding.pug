@@ -94,9 +94,9 @@ block content
                     span.badge.badge-DRAFT Chưa xác nhận hoàn thành
                 if sub.evidenceUrl
                   if /\.(jpg|jpeg|png|webp)$/i.test(sub.evidenceUrl)
-                    a(href=sub.evidenceUrl target="_blank" rel="noopener")
+                    a(href=sub.evidenceUrl target=(/^https?:\/\//i.test(sub.evidenceUrl) ? '_blank' : null) rel=(/^https?:\/\//i.test(sub.evidenceUrl) ? 'noopener' : null))
                       img(src=sub.evidenceUrl alt="Ảnh minh chứng" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin:6px 0 8px")
-                  a.btn.btn-secondary.btn-sm(href=sub.evidenceUrl target="_blank" rel="noopener") 📄 Mở minh chứng minh họa →
+                  a.btn.btn-secondary.btn-sm(href=sub.evidenceUrl target=(/^https?:\/\//i.test(sub.evidenceUrl) ? '_blank' : null) rel=(/^https?:\/\//i.test(sub.evidenceUrl) ? 'noopener' : null)) 📄 Mở minh chứng minh họa →
                 if sub.reviewNote
                   .qa-answer-box(style="margin-top:10px;padding:10px 12px")
                     strong(style="color:var(--accent);display:block;font-size:0.78rem") Nhận xét nghiệm thu của HR:
@@ -117,7 +117,7 @@ block content
                     strong(style="font-size:0.9rem;display:block")= doc.title
                     p(style="margin:4px 0 6px;font-size:0.8rem;color:var(--muted)")= doc.summary
                     if doc.fileUrl
-                      a.link-action(href=doc.fileUrl target="_blank" rel="noopener") 📎 Mở / In tài liệu →
+                      a.link-action(href=doc.fileUrl target=(/^https?:\/\//i.test(doc.fileUrl) ? '_blank' : null) rel=(/^https?:\/\//i.test(doc.fileUrl) ? 'noopener' : null)) 📎 Mở / In tài liệu →
 
       .card(style="padding:0;overflow:hidden")
         .list-banner-head

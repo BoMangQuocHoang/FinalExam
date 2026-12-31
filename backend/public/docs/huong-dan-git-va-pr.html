@@ -10,10 +10,12 @@
     .head{background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff;padding:28px 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
     .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700;margin-bottom:8px}
     h1{margin:0 0 6px;font-size:1.6rem} .meta{font-size:.86rem;opacity:.85}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
     .btn{background:#fff;color:#0f172a;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .btn-back{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
     .body{padding:28px 32px} h2{color:#4338ca;font-size:1.1rem;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-top:24px}
     pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.88rem}
-    @media print{body{background:#fff;padding:0}.doc{box-shadow:none;border:none}.btn{display:none}}
+    @media print{body{background:#fff;padding:0}.doc{box-shadow:none;border:none}.actions,.btn{display:none}}
   </style>
 </head>
 <body>
@@ -24,7 +26,10 @@
         <h1>Hướng dẫn quy trình Git, Code Review & Pull Request</h1>
         <div class="meta">Phụ trách: Đặng Hoàng Nam (Principal Software Engineer)</div>
       </div>
-      <button class="btn" onclick="window.print()">🖨 In / Lưu PDF</button>
+      <div class="actions">
+        <button class="btn btn-back" onclick="if(history.length>1){history.back()}else{location.href='/'}">← Quay lại ứng dụng</button>
+        <button class="btn" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
     </header>
     <div class="body">
       <h2>1. Quy tắc đặt tên nhánh & Commit</h2>
