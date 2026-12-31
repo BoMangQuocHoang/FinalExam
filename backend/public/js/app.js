@@ -405,15 +405,42 @@ function closeCelebrationModal(reload = false) {
   if (reload) window.location.reload();
 }
 
+function goBackSafe(fallbackUrl = '/dashboard') {
+  if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = fallbackUrl;
+  }
+}
+
+function toggleTaskEvidenceForm(taskId) {
+  const form = document.getElementById(`evForm_${taskId}`);
+  if (!form) return;
+  const open = form.style.display === 'none';
+  form.style.display = open ? 'block' : 'none';
+  if (open) form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
 async function createOrSubmitWebEvidence(e, taskId, taskTitle = '') {
   e.preventDefault();
   const form = e.target;
-  const action = e.submitter?.value || 'draft';
+  const action = e.submitter?.value || 'submit';
+  const note = form.evidenceNote.value.trim();
+  if (action === 'submit' && !note) {
+    showToast('Vui lòng nhập mô tả sản phẩm / minh chứng trước khi gửi.', 'error');
+    return;
+  }
+  if (action === 'submit' && !form.employeeConfirmed.checked) {
+    showToast('Vui lòng tích xác nhận đã hoàn thành nhiệm vụ.', 'error');
+    return;
+  }
+  const btns = form.querySelectorAll('button[type="submit"]');
+  btns.forEach((b) => { b.disabled = true; });
   try {
     const sub = await apiRequest('/api/submissions', 'POST', {
       taskId,
-      evidenceNote: form.evidenceNote.value,
-      evidenceUrl: form.evidenceUrl.value,
+      evidenceNote: note,
+      evidenceUrl: form.evidenceUrl.value.trim(),
       employeeConfirmed: form.employeeConfirmed.checked,
     });
     if (action === 'submit') {
@@ -421,10 +448,49 @@ async function createOrSubmitWebEvidence(e, taskId, taskTitle = '') {
       openCelebrationModal(taskTitle);
       return;
     }
-    showToast('Da luu ban nhap!');
+    showToast('Đã lưu bản nháp minh chứng!');
     window.location.reload();
   } catch (err) {
     showToast(err.message, 'error');
+    btns.forEach((b) => { b.disabled = false; });
+  }
+}
+
+async function submitExistingDraft(id, taskTitle = '') {
+  try {
+    await apiRequest(`/api/submissions/${id}/submit`, 'PUT', {});
+    openCelebrationModal(taskTitle);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function deleteDraftSubmission(id) {
+  if (!confirm('Xác nhận xóa bản nháp minh chứng này?')) return;
+  try {
+    await apiRequest(`/api/submissions/${id}`, 'DELETE');
+    showToast('Đã xóa bản nháp.');
+    window.location.reload();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function createWebQuestion(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    await apiRequest('/api/questions', 'POST', {
+      taskId: form.taskId.value || null,
+      question: form.question.value.trim(),
+    });
+    showToast('Đã gửi câu hỏi tới Mentor / HR!');
+    window.location.reload();
+  } catch (err) {
+    showToast(err.message, 'error');
+    btn.disabled = false;
   }
 }
 

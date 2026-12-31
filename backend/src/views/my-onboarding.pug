@@ -4,14 +4,14 @@ block content
   - const empTier = progress >= 75 ? 'high' : progress >= 30 ? 'mid' : 'low'
   .exec-hero
     .exec-hero-content
-      span.exec-pill Chế độ xem & đối chiếu dữ liệu Android
+      span.exec-pill Không gian tác nghiệp nhân viên (Android PWA & Web)
       h1.exec-title= `Hồ sơ hội nhập của ${currentUser.name}`
-      p.exec-desc= `Tiến độ đạt ${progress}%. Trang web giúp bạn đối chiếu kết quả đồng bộ từ Ứng dụng Android (Expo). Mọi thao tác nộp minh chứng, đặt câu hỏi và xác nhận hoàn thành được thực hiện trực tiếp trên ứng dụng di động.`
+      p.exec-desc= `Tiến độ đạt ${progress}%. Xem checklist nhiệm vụ, nộp sản phẩm/minh chứng tác nghiệp để bộ phận quản trị duyệt và đặt câu hỏi trực tiếp cho Mentor.`
       .progress-track(style="max-width:340px;margin-top:12px;background:rgba(255,255,255,0.2)")
         div(class=`progress-fill prog-fill-${empTier}` style=`width:${progress}%`)
       .row-flex(style="margin-top:14px;gap:10px;flex-wrap:wrap")
-        button.btn.btn-accent.btn-sm(type="button" onclick="triggerPwaInstall()") 📲 Mở hướng dẫn cài Android
-        button.btn.btn-glass-dark.btn-sm(type="button" onclick="window.location.reload()") ↻ Làm mới dữ liệu từ Android
+        button.btn.btn-accent.btn-sm(type="button" onclick="triggerPwaInstall()") 📲 Cài app Android / PWA
+        button.btn.btn-glass-dark.btn-sm(type="button" onclick="window.location.reload()") ↻ Làm mới tiến độ
     .exec-hero-media
       img(src="/images/hero-onboarding.jpg" alt="Không gian hội nhập")
 
@@ -21,25 +21,55 @@ block content
         .list-banner-head
           div
             h2.card-title= `Checklist nhiệm vụ được giao (${tasks.length})`
-            p.card-sub Thực hiện và nộp minh chứng trên ứng dụng Android
+            p.card-sub Chọn nhiệm vụ để nộp sản phẩm tác nghiệp cho quản trị duyệt
       each task in tasks
+        - const sub = task.mySubmission
+        - const canSubmitNew = !sub || sub.status === 'REJECTED'
         .card(style="margin-bottom:14px")
           img.card-media(src=(task.imageUrl || '/images/office-desk.jpg') alt=task.title style="height:136px")
           .row-between(style="margin-bottom:6px")
             span(class=`badge badge-${task.category}`)= task.category
-            if task.mySubmission
-              span(class=`badge badge-${task.mySubmission.status}`)= task.mySubmission.status
+            if sub
+              span(class=`badge badge-${sub.status}`)= sub.status
             else
               span.badge.badge-DRAFT Chưa thực hiện
           h3(style="margin:6px 0;font-size:1rem")= task.title
           p(style="margin:0 0 10px;color:var(--muted);font-size:0.86rem")= task.description
-          .row-between
+          .row-between(style="flex-wrap:wrap;gap:10px")
             .row-flex
               +avatarEl(task.mentorId && task.mentorId.avatarUrl, task.mentorId ? task.mentorId.name : 'Mentor', 'avatar-sm')
               div
                 div(style="font-size:0.84rem;font-weight:600")= `Mentor: ${task.mentorId ? task.mentorId.name : ''}`
                 div(style="font-size:0.75rem;color:var(--muted)")= `Hạn: Ngày thứ ${task.dueDays}`
-            span(style="font-size:0.76rem;color:var(--accent);font-weight:600") Tác nghiệp trên Android
+            if canSubmitNew
+              button.btn.btn-primary.btn-sm(type="button" onclick=`toggleTaskEvidenceForm('${task._id}')`)
+                = sub && sub.status === 'REJECTED' ? '↻ Nộp lại sản phẩm' : '📤 Nộp sản phẩm tác nghiệp'
+            else if sub.status === 'DRAFT'
+              .row-flex(style="gap:6px")
+                button.btn.btn-primary.btn-sm(type="button" onclick=`submitExistingDraft('${sub._id}', '${task.title.replace(/'/g, "\\'")}')`) ✓ Gửi quản trị duyệt
+                button.btn.btn-danger.btn-sm(type="button" onclick=`deleteDraftSubmission('${sub._id}')`) Xóa nháp
+            else if sub.status === 'SUBMITTED'
+              span.badge.badge-SUBMITTED ⏳ Đã gửi — Chờ quản trị duyệt
+            else if sub.status === 'APPROVED'
+              span.badge.badge-APPROVED ✓ Đã nghiệm thu đạt
+
+          if canSubmitNew
+            form(id=`evForm_${task._id}` onsubmit=`createOrSubmitWebEvidence(event, '${task._id}', '${task.title.replace(/'/g, "\\'")}')` style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)")
+              .field
+                label.label Mô tả kết quả / sản phẩm tác nghiệp *
+                textarea.textarea(name="evidenceNote" rows="3" required placeholder="VD: Đã hoàn thành thiết lập SSH Git, kết nối VPN và gửi PR đầu tiên...")
+              .field
+                label.label Link minh chứng hoặc tải tệp ảnh/PDF
+                input.input(id=`evUrl_${task._id}` type="text" name="evidenceUrl" placeholder="https://... hoặc tải tệp bên dưới")
+                .dropzone(style="margin-top:8px;padding:10px" onclick=`document.getElementById('evFile_${task._id}').click()` ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop=`handleDropUpload(event, 'evUrl_${task._id}', 'evStatus_${task._id}')`)
+                  input(id=`evFile_${task._id}` type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" style="display:none" onchange=`uploadFileToInput(this, 'evUrl_${task._id}', 'evStatus_${task._id}')`)
+                  div(id=`evStatus_${task._id}` style="font-size:0.8rem;color:var(--muted)") 📎 Chạm để chọn ảnh / PDF minh chứng (tối đa 5MB)
+              label.check-row
+                input(type="checkbox" name="employeeConfirmed" checked)
+                span Tôi xác nhận đã hoàn thành nhiệm vụ này
+              .row-flex(style="gap:8px;flex-wrap:wrap")
+                button.btn.btn-secondary.btn-sm(type="submit" value="draft") Lưu nháp
+                button.btn.btn-primary.btn-sm(type="submit" value="submit" style="flex:1") ✓ Nộp sản phẩm cho quản trị duyệt
 
     div
       .card(style="padding:0;overflow:hidden;margin-bottom:16px")
@@ -92,11 +122,20 @@ block content
       .card(style="padding:0;overflow:hidden")
         .list-banner-head
           div
-            h2.card-title= `Câu hỏi đã gửi (${questions.length})`
-            p.card-sub Đặt câu hỏi mới trên tab Hỏi đáp của ứng dụng Android
+            h2.card-title= `Câu hỏi gửi Mentor / HR (${questions.length})`
+            p.card-sub Đặt câu hỏi trực tiếp và theo dõi phản hồi
         .card-body-pad
+          form(onsubmit="createWebQuestion(event)" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)")
+            .field(style="margin-bottom:8px")
+              select.select(name="taskId")
+                option(value="") — Liên quan đến nhiệm vụ (không bắt buộc) —
+                each t in tasks
+                  option(value=t._id)= t.title
+            .field(style="margin-bottom:8px")
+              textarea.textarea(name="question" rows="2" required placeholder="Nhập câu hỏi bạn muốn gửi cho Mentor hoặc phòng HR...")
+            button.btn.btn-primary.btn-sm(type="submit") Gửi câu hỏi
           if questions.length === 0
-            .empty-state Bạn chưa đặt câu hỏi nào từ ứng dụng Android.
+            .empty-state Bạn chưa đặt câu hỏi nào.
           else
             each q in questions
               .card(style="margin-bottom:10px;background:var(--surface-subtle);box-shadow:none;padding:14px")

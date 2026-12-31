@@ -144,8 +144,13 @@ html(lang="vi")
 
         .ws-main
           header.ws-header
-            .row-flex(style="gap:10px")
+            .row-flex(style="gap:10px;min-width:0")
               button.ws-mobile-btn(type="button" onclick="toggleSidebar()" aria-label="Mở menu") ☰
+              - const homeUrl = currentUser.role === 'ADMIN' ? '/dashboard' : '/my-onboarding'
+              if activeNav !== 'dashboard' && activeNav !== 'my-onboarding'
+                button.btn-back-nav(type="button" onclick=`goBackSafe('${homeUrl}')` aria-label="Quay lại trang trước")
+                  span ←
+                  span.back-label Quay lại
               nav.breadcrumb(aria-label="Breadcrumb")
                 span.bc-root OnboardFlow
                 span.bc-sep /

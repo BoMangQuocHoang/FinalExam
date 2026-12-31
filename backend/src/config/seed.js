@@ -56,7 +56,7 @@ async function seedDatabase({ reset = false } = {}) {
     }
   );
 
-  await upsertUser(
+  const empB = await upsertUser(
     { email: 'ngoc.mai@onboardflow.local' },
     {
       name: 'Vũ Ngọc Mai',
@@ -65,6 +65,45 @@ async function seedDatabase({ reset = false } = {}) {
       role: 'EMPLOYEE',
       department: 'Thiết kế Sản phẩm',
       jobTitle: 'Product Designer',
+      avatarUrl: '/images/mentor-1.jpg',
+    }
+  );
+
+  const empC = await upsertUser(
+    { email: 'hoang.long@onboardflow.local' },
+    {
+      name: 'Nguyễn Hoàng Long',
+      email: 'hoang.long@onboardflow.local',
+      passwordHash: empHash,
+      role: 'EMPLOYEE',
+      department: 'Kỹ thuật Phần mềm',
+      jobTitle: 'Frontend Engineer',
+      avatarUrl: '/images/mentor-2.jpg',
+    }
+  );
+
+  const empD = await upsertUser(
+    { email: 'thanh.tung@onboardflow.local' },
+    {
+      name: 'Lê Thanh Tùng',
+      email: 'thanh.tung@onboardflow.local',
+      passwordHash: empHash,
+      role: 'EMPLOYEE',
+      department: 'An toàn Thông tin',
+      jobTitle: 'Security Analyst',
+      avatarUrl: '/images/mentor-2.jpg',
+    }
+  );
+
+  const empE = await upsertUser(
+    { email: 'khanh.linh@onboardflow.local' },
+    {
+      name: 'Đỗ Khánh Linh',
+      email: 'khanh.linh@onboardflow.local',
+      passwordHash: empHash,
+      role: 'EMPLOYEE',
+      department: 'Nhân sự & Văn hóa',
+      jobTitle: 'Chuyên viên Tuyển dụng',
       avatarUrl: '/images/mentor-1.jpg',
     }
   );
@@ -160,8 +199,9 @@ async function seedDatabase({ reset = false } = {}) {
     tasks = await Task.find().sort({ createdAt: 1 });
   }
 
-  if ((await Submission.countDocuments()) === 0 && tasks.length >= 3) {
-    await Submission.insertMany([
+  if (tasks.length >= 4) {
+    const seedSubs = [
+      // Trần Minh Quân (1 APPROVED, 1 SUBMITTED)
       {
         taskId: tasks[0]._id,
         employeeId: empA._id,
@@ -181,7 +221,174 @@ async function seedDatabase({ reset = false } = {}) {
         employeeConfirmed: true,
         status: 'SUBMITTED',
       },
-    ]);
+      // Vũ Ngọc Mai (2 APPROVED, 1 SUBMITTED)
+      {
+        taskId: tasks[0]._id,
+        employeeId: empB._id,
+        evidenceNote: 'Đã kích hoạt email nội bộ, Figma tổ chức và VPN truy cập thư viện Design System.',
+        evidenceUrl: '/docs/minh-chung-setup-vpn.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Đã xác nhận đầy đủ tài khoản thiết kế và VPN.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[1]._id,
+        employeeId: empB._id,
+        evidenceNote: 'Đã bật xác thực 2FA trên ứng dụng Authenticator và đạt 100% bài kiểm tra bảo mật.',
+        evidenceUrl: '/docs/minh-chung-2fa-baomat.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Đạt chuẩn bảo mật nội bộ.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[2]._id,
+        employeeId: empB._id,
+        evidenceNote: 'Đã hoàn thành buổi trao đổi 1-1 với Mentor Phạm Quốc Bảo và ghi chú quy trình sprint.',
+        evidenceUrl: '/docs/so-tay-hoi-nhap-2026.html',
+        employeeConfirmed: true,
+        status: 'SUBMITTED',
+      },
+      // Nguyễn Hoàng Long (3 APPROVED, 1 SUBMITTED)
+      {
+        taskId: tasks[0]._id,
+        employeeId: empC._id,
+        evidenceNote: 'Đã cài đặt SSH key Ed25519, clone repo frontend và kiểm tra VPN staging thành công.',
+        evidenceUrl: '/docs/minh-chung-setup-vpn.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Cấu hình chuẩn theo hướng dẫn kỹ thuật.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[1]._id,
+        employeeId: empC._id,
+        evidenceNote: 'Đã kích hoạt 2FA trên GitHub, email nội bộ và hoàn tất khóa đào tạo bảo mật.',
+        evidenceUrl: '/docs/minh-chung-2fa-baomat.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Hợp lệ, đã xác nhận.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[2]._id,
+        employeeId: empC._id,
+        evidenceNote: 'Đã họp 1-1 cùng Mentor và tham gia buổi giới thiệu văn hóa nhóm Frontend.',
+        evidenceUrl: '/docs/so-tay-hoi-nhap-2026.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Mentor xác nhận đã hoàn thành tốt.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[3]._id,
+        employeeId: empC._id,
+        evidenceNote: 'Đã chạy dự án mẫu local, pass 100% test và mở Pull Request #14 chờ review.',
+        evidenceUrl: '/docs/huong-dan-git-va-pr.html',
+        employeeConfirmed: true,
+        status: 'SUBMITTED',
+      },
+      // Lê Thanh Tùng (2 APPROVED, 1 SUBMITTED, 1 REJECTED)
+      {
+        taskId: tasks[0]._id,
+        employeeId: empD._id,
+        evidenceNote: 'Đã hoàn tất thiết lập email, SSH Git và kết nối VPN quản trị an ninh.',
+        evidenceUrl: '/docs/minh-chung-setup-vpn.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Đạt yêu cầu.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[1]._id,
+        employeeId: empD._id,
+        evidenceNote: 'Đã bật 2FA phần cứng và hoàn tất checklist tuân thủ an toàn thông tin.',
+        evidenceUrl: '/docs/minh-chung-2fa-baomat.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Minh chứng rõ ràng, đạt chuẩn.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[2]._id,
+        employeeId: empD._id,
+        evidenceNote: 'Đã gặp gỡ Mentor Bùi Thu Thảo và hoàn thành tài liệu quy trình phản ứng sự cố.',
+        evidenceUrl: '/docs/chinh-sach-bao-mat-2fa.html',
+        employeeConfirmed: true,
+        status: 'SUBMITTED',
+      },
+      {
+        taskId: tasks[3]._id,
+        employeeId: empD._id,
+        evidenceNote: 'Đã chạy dự án mẫu trên máy cá nhân.',
+        evidenceUrl: '',
+        employeeConfirmed: true,
+        status: 'REJECTED',
+        reviewNote: 'Vui lòng đính kèm thêm link Pull Request hoặc ảnh chụp kết quả chạy kiểm thử.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      // Đỗ Khánh Linh (4 APPROVED — 100% Hoàn thành)
+      {
+        taskId: tasks[0]._id,
+        employeeId: empE._id,
+        evidenceNote: 'Đã kích hoạt email công ty, VPN và hoàn tất hồ sơ nhân sự điện tử.',
+        evidenceUrl: '/docs/minh-chung-setup-vpn.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Hoàn tất đầy đủ.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[1]._id,
+        employeeId: empE._id,
+        evidenceNote: 'Đã bật 2FA bảo vệ tài khoản ATS và hoàn thành khóa đào tạo bảo mật dữ liệu ứng viên.',
+        evidenceUrl: '/docs/minh-chung-2fa-baomat.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Đạt chuẩn bảo mật.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[2]._id,
+        employeeId: empE._id,
+        evidenceNote: 'Đã trao đổi 1-1 với Mentor Phạm Quốc Bảo và nắm rõ quy trình phỏng vấn nội bộ.',
+        evidenceUrl: '/docs/so-tay-hoi-nhap-2026.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Đã nghiệm thu đạt.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+      {
+        taskId: tasks[3]._id,
+        employeeId: empE._id,
+        evidenceNote: 'Đã hoàn thành quy trình thử nghiệm tiếp nhận hồ sơ đầu tiên cùng nhóm HR.',
+        evidenceUrl: '/docs/chinh-sach-phuc-loi.html',
+        employeeConfirmed: true,
+        status: 'APPROVED',
+        reviewNote: 'Xuất sắc! Hoàn thành 100% lộ trình hội nhập.',
+        reviewedBy: admin._id,
+        reviewedAt: new Date(),
+      },
+    ];
+
+    for (const s of seedSubs) {
+      const exists = await Submission.findOne({ taskId: s.taskId, employeeId: s.employeeId });
+      if (!exists) {
+        await Submission.create(s);
+      }
+    }
   }
 
   if ((await Question.countDocuments()) === 0 && tasks.length >= 2) {

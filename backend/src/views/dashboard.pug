@@ -15,7 +15,7 @@ block content
       img(src="/images/hero-onboarding.jpg" alt="Đội ngũ hội nhập")
 
   section.kpi-grid(aria-label="Chỉ số tổng quan")
-    .kpi-card.kpi-indigo
+    a.kpi-card.kpi-indigo.kpi-link(href="/employees")
       .kpi-head
         .kpi-icon.ico-indigo
           svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
@@ -24,8 +24,8 @@ block content
         span.kpi-tag Hoạt động
       .kpi-label Nhân viên mới
       .kpi-value.tabular= stats.summary.employeeCount
-      .kpi-foot Đang trong lộ trình hội nhập
-    .kpi-card.kpi-teal
+      .kpi-foot Đang trong lộ trình hội nhập →
+    a.kpi-card.kpi-teal.kpi-link(href="/tasks")
       .kpi-head
         .kpi-icon.ico-teal
           svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
@@ -34,8 +34,8 @@ block content
         span.kpi-tag Checklist
       .kpi-label Nhiệm vụ công bố
       .kpi-value.tabular= stats.summary.publishedTasks
-      .kpi-foot= `${stats.summary.draftTasks} bản nháp chưa mở`
-    .kpi-card.kpi-amber
+      .kpi-foot= `${stats.summary.draftTasks} bản nháp chưa mở →`
+    a.kpi-card.kpi-amber.kpi-link(href="/submissions?status=SUBMITTED")
       .kpi-head
         .kpi-icon.ico-amber
           svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
@@ -44,8 +44,8 @@ block content
         span.kpi-tag Cần xử lý
       .kpi-label Chờ nghiệm thu
       .kpi-value.tabular= stats.summary.submittedCount
-      .kpi-foot= `${stats.summary.approvedCount} minh chứng đã đạt`
-    .kpi-card.kpi-emerald
+      .kpi-foot= `${stats.summary.approvedCount} minh chứng đã đạt →`
+    a.kpi-card.kpi-emerald.kpi-link(href="/reports")
       .kpi-head
         .kpi-icon.ico-emerald
           svg(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")

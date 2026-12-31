@@ -31,11 +31,23 @@ function MainTabs() {
 
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
+      screenOptions={({ route, navigation }) => ({
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.muted,
         headerStyle: { backgroundColor: COLORS.surface },
         headerTitleStyle: { fontWeight: '700', color: COLORS.text },
+        headerLeft:
+          route.name === 'ChecklistTab'
+            ? undefined
+            : () => (
+                <Pressable
+                  onPress={() => navigation.navigate('ChecklistTab')}
+                  style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 12, gap: 4 }}
+                >
+                  <Ionicons name="arrow-back" size={20} color={COLORS.primary} />
+                  <Text style={{ color: COLORS.primary, fontWeight: '600', fontSize: 14 }}>Quay lại</Text>
+                </Pressable>
+              ),
         tabBarIcon: ({ focused, color, size }) => {
           const [activeIcon, idleIcon] = TAB_ICONS[route.name] || ['ellipse', 'ellipse-outline'];
           return <Ionicons name={focused ? activeIcon : idleIcon} size={size} color={color} />;
