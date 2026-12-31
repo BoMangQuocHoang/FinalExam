@@ -15,9 +15,12 @@
 
 | Vai trò | Họ tên | Email | Mật khẩu mặc định | Nền tảng sử dụng |
 |---|---|---|---|---|
-| `ADMIN` (Quản trị HR) | Lê Thị Hồng Hạnh | `admin@onboardflow.local` | `Admin@123` | Website (`/dashboard`, `/employees`, `/tasks`, `/mentors`, `/submissions`, `/questions`, `/documents`, `/departments`, `/reports`) |
-| `EMPLOYEE` (Nhân viên) | Trần Minh Quân | `minh.quan@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
-| `EMPLOYEE` (Nhân viên) | Vũ Ngọc Mai | `ngoc.mai@onboardflow.local` | `Employee@123` | Ứng dụng Android (Expo) & Web đối chiếu (`/my-onboarding`) |
+| `ADMIN` (Quản trị HR) | Lê Thị Hồng Hạnh | `admin@onboardflow.local` | `Admin@123` | Website Quản trị (`/dashboard`, `/employees`, `/tasks`, `/mentors`, `/submissions`, `/questions`, `/documents`, `/departments`, `/reports`) |
+| `EMPLOYEE` (Nhân viên) | Trần Minh Quân | `minh.quan@onboardflow.local` | `Employee@123` | App Android (Expo / PWA) & `/my-onboarding` (25% — 1 Đạt, 1 Chờ duyệt) |
+| `EMPLOYEE` (Nhân viên) | Vũ Ngọc Mai | `ngoc.mai@onboardflow.local` | `Employee@123` | App Android (Expo / PWA) & `/my-onboarding` (50% — 2 Đạt, 1 Chờ duyệt) |
+| `EMPLOYEE` (Nhân viên) | Nguyễn Hoàng Long | `hoang.long@onboardflow.local` | `Employee@123` | App Android (Expo / PWA) & `/my-onboarding` (75% — 3 Đạt, 1 Chờ duyệt) |
+| `EMPLOYEE` (Nhân viên) | Lê Thanh Tùng | `thanh.tung@onboardflow.local` | `Employee@123` | App Android (Expo / PWA) & `/my-onboarding` (50% — 2 Đạt, 1 Chờ duyệt, 1 Cần bổ sung) |
+| `EMPLOYEE` (Nhân viên) | Đỗ Khánh Linh | `khanh.linh@onboardflow.local` | `Employee@123` | App Android (Expo / PWA) & `/my-onboarding` (100% — 4/4 Đạt) |
 
 - **Đội ngũ Mentor mặc định:** Phạm Quốc Bảo (`quoc.bao@onboardflow.local`), Đặng Hoàng Nam (`hoang.nam@onboardflow.local`), Bùi Thu Thảo (`thu.thao@onboardflow.local`).
 
@@ -208,21 +211,31 @@ npx expo start
 
 ---
 
-## 10. Ảnh minh chứng thực tế thao tác hệ thống
+## 10. Ảnh minh chứng thực tế thao tác từng bước (Web Quản trị & App Nhân viên)
 
-Các ảnh dưới đây được chụp trực tiếp trên bản triển khai HTTPS production (https://onboardflow-coral.vercel.app) kết nối MongoDB Atlas:
+Toàn bộ ảnh dưới đây được chụp trực tiếp trên bản triển khai HTTPS production (https://onboardflow-coral.vercel.app) kết nối MongoDB Atlas:
 
-### 10.1. Dashboard Quản trị HR (Desktop)
-Hiển thị 4 thẻ KPI tổng quan, biểu đồ donut **Tiến độ hội nhập**, biểu đồ cột **Nhiệm vụ theo trạng thái**, danh sách **Minh chứng gần đây**, **Nhân viên mới** và **Hỏi đáp gần đây**.
+### Bước 1 — Dashboard Quản trị HR: 4 thẻ KPI điều hướng nhanh & Biểu đồ tiến độ (5 nhân viên)
+Cả 4 thẻ KPI (**Nhân viên mới**, **Nhiệm vụ công bố**, **Chờ nghiệm thu**, **Tỉ lệ hoàn thành**) đều bấm được trực tiếp sang trang chi tiết tương ứng. Biểu đồ donut **Tiến độ hội nhập** (60% Hoàn thành · 20% Đang thực hiện · 20% Chưa bắt đầu) và biểu đồ cột **Nhiệm vụ theo trạng thái** (4 / 4 / 12) cập nhật tức thời từ MongoDB Atlas.
 
-![Dashboard Quản trị OnboardFlow trên Desktop](docs/screenshots/01-admin-dashboard-desktop.png)
+![Bước 1 - Dashboard Quản trị OnboardFlow với 4 KPI bấm được và biểu đồ 5 nhân viên](docs/screenshots/01-admin-dashboard-desktop.png)
 
-### 10.2. Giao diện Quản lý Nhân viên trên Di động (Mobile 390×844)
-Bố cục tự động chuyển sang 1 cột gọn gàng trên điện thoại, form thêm nhân viên ở trên, danh sách nhân viên có thanh cuộn ngang mượt mà ở dưới với bộ email đã đồng bộ (`ngoc.mai@onboardflow.local`, `minh.quan@onboardflow.local`).
+### Bước 2 — Bấm thẻ KPI "Chờ nghiệm thu" → Danh sách Nghiệm thu minh chứng kèm nút `← Quay lại`
+Khi quản trị bấm vào thẻ **Chờ nghiệm thu (4)** trên Dashboard, hệ thống mở ngay `/submissions?status=SUBMITTED` hiển thị 4 sản phẩm tác nghiệp chờ duyệt của nhân viên (Lê Thanh Tùng, Nguyễn Hoàng Long, Vũ Ngọc Mai, Trần Minh Quân), kèm nút **`← Quay lại`** ở thanh trên cùng.
 
-![Giao diện Quản lý Nhân viên trên Di động](docs/screenshots/02-admin-employees-mobile.png)
+![Bước 2 - Trang Nghiệm thu minh chứng có nút Quay lại và 4 hồ sơ chờ duyệt](docs/screenshots/03-admin-submissions-review.png)
 
-### 10.3. Màn hình Nhân viên Hội nhập (`/my-onboarding` — Trần Minh Quân)
-Hiển thị tiến độ hội nhập (25%), danh sách 4 nhiệm vụ công bố kèm trạng thái (`APPROVED`, `SUBMITTED`, `Chưa thực hiện`), minh chứng đã nộp kèm nhận xét HR và kho tài liệu hội nhập.
+### Bước 3 — Giao diện Quản lý Nhân viên trên Di động (Mobile 390×844)
+Bố cục tự động chuyển sang 1 cột gọn gàng trên điện thoại, form thêm nhân viên ở trên, danh sách nhân viên có thanh cuộn ngang mượt mà ở dưới với bộ email đồng bộ theo đúng họ tên.
 
-![Màn hình Hội nhập Nhân viên Trần Minh Quân](docs/screenshots/03-employee-onboarding-checklist.png)
+![Bước 3 - Giao diện Quản lý Nhân viên trên Di động](docs/screenshots/02-admin-employees-mobile.png)
+
+### Bước 4 — Màn hình Nhân viên Hội nhập (`/my-onboarding` — Trần Minh Quân)
+Nhân viên xem tiến độ cá nhân, checklist 4 nhiệm vụ được giao, các minh chứng đã nộp kèm nhận xét của HR, kho tài liệu hội nhập và mục hỏi đáp trực tiếp.
+
+![Bước 4 - Màn hình Hội nhập Nhân viên Trần Minh Quân](docs/screenshots/04-employee-onboarding-checklist.png)
+
+### Bước 5 — Nhân viên bấm "Nộp sản phẩm tác nghiệp" gửi quản trị duyệt
+Trên từng nhiệm vụ chưa hoàn thành (hoặc bị từ chối cần làm lại), nhân viên bấm **`📤 Nộp sản phẩm tác nghiệp`** để nhập mô tả kết quả, đính kèm ảnh/PDF minh chứng, tích xác nhận hoàn thành và bấm **`✓ Nộp sản phẩm cho quản trị duyệt`** (hoặc **Lưu nháp**).
+
+![Bước 5 - Form nộp sản phẩm tác nghiệp của nhân viên gửi quản trị duyệt](docs/screenshots/05-employee-submit-evidence.png)
